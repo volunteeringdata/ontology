@@ -20,7 +20,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     <https://ns.volunteeringdata.io/shapes/>
         a owl:Ontology ;
         rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
-        rdfs:seeAlso <https://standard.volunteeringdata.io/ontology/> ;
+        rdfs:seeAlso <https://standard.volunteeringdata.io/ontology> ;
         owl:imports <https://ns.volunteeringdata.io/0.1.0> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.volunteeringdata.io/shapes/0.1.0> ;

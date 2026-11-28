@@ -22,7 +22,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     <https://ns.volunteeringdata.io/>
         a owl:Ontology ;
         rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
-        rdfs:seeAlso <https://standard.volunteeringdata.io/ontology/> ;
+        rdfs:seeAlso <https://standard.volunteeringdata.io/ontology> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.volunteeringdata.io/0.1.0> ;
         rdfs:label "Volunteering and Social Action Ontology"@en, "Ontologie du bénévolat et de l'action sociale"@fr, "Ontología del voluntariado y la acción social"@es, "Ontologia do voluntariado e da ação social"@pt ;
