@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos:            <http://www.w3.org/2004/02/skos/core#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Concept scheme
+    :Taxonomy
+        a skos:ConceptScheme ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:hasTopConcept :Accessibility, :Cause, :Requirement, :Reward, :ScotlandLocalAuthority, :Skill ;
+        rdfs:label "Volunteering taxonomy"@en, "Taxonomie du bénévolat"@fr, "Taxonomía del voluntariado"@es, "Taxonomia do voluntariado"@pt ;
+        rdfs:comment "The taxonomy of concepts related to volunteering activities."@en, "La taxonomie des concepts liés aux activités bénévoles."@fr, "La taxonomía de los conceptos relacionados con las actividades de voluntariado."@es, "A taxonomia dos conceitos relacionados às atividades de voluntariado."@pt ;
+    .
+
+
+    ## Properties
+    :accessibility
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :relatedConcept ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Accessibility ;
+        rdfs:label "accessibility"@en, "accessibilité"@fr, "accesibilidad"@es, "acessibilidade"@pt ;
+        rdfs:comment "Accessibility information related to a resource."@en, "Une information d'accessibilité liée à une ressource."@fr, "Información de accesibilidad relacionada con un recurso."@es, "Uma informação de acessibilidade relacionada a um recurso."@pt ;
+    .
+
+    :accessibilityRole
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :role ;
+        owl:inverseOf :roleAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Accessibility ;
+        rdfs:range :Role ;
+        rdfs:label "accessibility role"@en, "rôle concerné par l'accessibilité"@fr, "rol afectado por la accesibilidad"@es, "função relacionada à acessibilidade"@pt ;
+        rdfs:comment "A volunteering role that accessibility information is about."@en, "Un rôle bénévole que concerne une information d'accessibilité."@fr, "Un rol de voluntariado al que se refiere una información de accesibilidad."@es, "Uma função de voluntariado à qual uma informação de acessibilidade se refere."@pt ;
+    .
+
+    :cause
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :relatedConcept ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Cause ;
+        rdfs:label "cause"@en, "cause"@fr, "causa"@es, "causa"@pt ;
+        rdfs:comment "A charitable cause related to a resource."@en, "Une cause caritative liée à une ressource."@fr, "Una causa benéfica relacionada con un recurso."@es, "Uma causa beneficente relacionada a um recurso."@pt ;
+    .
+
+    :causeOrganisation
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :organisation ;
+        owl:inverseOf :organisationCause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Cause ;
+        rdfs:range :Organisation ;
+        rdfs:label "cause organisation"@en, "organisation qui soutient la cause"@fr, "organización que apoya la causa"@es, "organização que apoia a causa"@pt ;
+        rdfs:comment "An organisation that supports a charitable cause."@en, "Une organisation qui soutient une cause caritative."@fr, "Una organización que apoya una causa benéfica."@es, "Uma organização que apoia uma causa beneficente."@pt ;
+    .
+
+    :requirement
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :relatedConcept ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Requirement ;
+        rdfs:label "requirement"@en, "exigence"@fr, "requisito"@es, "requisito"@pt ;
+        rdfs:comment "A requirement related to a resource."@en, "Une exigence liée à une ressource."@fr, "Un requisito relacionado con un recurso."@es, "Um requisito relacionado a um recurso."@pt ;
+    .
+
+    :requirementRole
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :role ;
+        owl:inverseOf :roleRequirement ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Requirement ;
+        rdfs:range :Role ;
+        rdfs:label "requirement role"@en, "rôle soumis à l'exigence"@fr, "rol sujeto al requisito"@es, "função sujeita ao requisito"@pt ;
+        rdfs:comment "A volunteering role that has a requirement."@en, "Un rôle bénévole soumis à une exigence."@fr, "Un rol de voluntariado sujeto a un requisito."@es, "Uma função de voluntariado sujeita a um requisito."@pt ;
+    .
+
+    :reward
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :relatedConcept ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Reward ;
+        rdfs:label "reward"@en, "récompense"@fr, "recompensa"@es, "recompensa"@pt ;
+        rdfs:comment "A reward related to a resource."@en, "Une récompense liée à une ressource."@fr, "Una recompensa relacionada con un recurso."@es, "Uma recompensa relacionada a um recurso."@pt ;
+    .
+
+    :rewardRole
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :role ;
+        owl:inverseOf :roleReward ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Reward ;
+        rdfs:range :Role ;
+        rdfs:label "reward role"@en, "rôle récompensé"@fr, "rol recompensado"@es, "função recompensada"@pt ;
+        rdfs:comment "A volunteering role that gives a reward."@en, "Un rôle bénévole qui donne droit à une récompense."@fr, "Un rol de voluntariado que da derecho a una recompensa."@es, "Uma função de voluntariado que dá direito a uma recompensa."@pt ;
+    .
+
+    :skill
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :relatedConcept ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Skill ;
+        rdfs:label "skill"@en, "compétence"@fr, "habilidad"@es, "habilidade"@pt ;
+        rdfs:comment "A skill related to a resource."@en, "Une compétence liée à une ressource."@fr, "Una habilidad relacionada con un recurso."@es, "Uma habilidade relacionada a um recurso."@pt ;
+    .
+
+    :skillRole
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :role ;
+        owl:inverseOf :roleSkill ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Skill ;
+        rdfs:range :Role ;
+        rdfs:label "skill role"@en, "rôle qui fait appel à la compétence"@fr, "rol que requiere la habilidad"@es, "função que requer a habilidade"@pt ;
+        rdfs:comment "A volunteering role that calls for or develops a skill."@en, "Un rôle bénévole qui demande ou développe une compétence."@fr, "Un rol de voluntariado que requiere o desarrolla una habilidad."@es, "Uma função de voluntariado que exige ou desenvolve uma habilidade."@pt ;
+    .
+}

@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix geo:             <http://www.w3.org/2003/01/geo/wgs84_pos#>
+prefix geosparql:       <http://www.opengis.net/ont/geosparql#>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Location
+        a owl:Class ;
+        rdfs:subClassOf geo:SpatialThing, geosparql:SpatialObject ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Location"@en, "Lieu"@fr, "Ubicación"@es, "Local"@pt ;
+        rdfs:comment "Any place related to volunteering activities."@en, "Tout lieu lié à des activités bénévoles."@fr, "Cualquier lugar relacionado con actividades de voluntariado."@es, "Qualquer lugar relacionado a atividades de voluntariado."@pt ;
+    .
+
+
+    ## Properties
+    :locationAddress
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :address ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Location ;
+        rdfs:range rdf:langString ;
+        rdfs:label "location address"@en, "adresse du lieu"@fr, "dirección de la ubicación"@es, "endereço do local"@pt ;
+        rdfs:comment "The postal address of a location."@en, "L'adresse postale d'un lieu."@fr, "La dirección postal de una ubicación."@es, "O endereço postal de um local."@pt ;
+    .
+
+    :locationGeometry
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :geometry ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Location ;
+        rdfs:range geosparql:Geometry ;
+        rdfs:label "location geometry"@en, "géométrie du lieu"@fr, "geometría de la ubicación"@es, "geometria do local"@pt ;
+        rdfs:comment "The spatial extent of a location."@en, "L'étendue spatiale d'un lieu."@fr, "La extensión espacial de una ubicación."@es, "A extensão espacial de um local."@pt ;
+    .
+
+    :locationLatitude
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :latitude ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Location ;
+        rdfs:range xsd:double ;
+        rdfs:label "location latitude"@en, "latitude du lieu"@fr, "latitud de la ubicación"@es, "latitude do local"@pt ;
+        rdfs:comment "The WGS84 latitude of a location, in decimal degrees."@en, "La latitude WGS84 d'un lieu, en degrés décimaux."@fr, "La latitud WGS84 de una ubicación, en grados decimales."@es, "A latitude WGS84 de um local, em graus decimais."@pt ;
+    .
+
+    :locationLongitude
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :longitude ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Location ;
+        rdfs:range xsd:double ;
+        rdfs:label "location longitude"@en, "longitude du lieu"@fr, "longitud de la ubicación"@es, "longitude do local"@pt ;
+        rdfs:comment "The WGS84 longitude of a location, in decimal degrees."@en, "La longitude WGS84 d'un lieu, en degrés décimaux."@fr, "La longitud WGS84 de una ubicación, en grados decimales."@es, "A longitude WGS84 de um local, em graus decimais."@pt ;
+    .
+
+    :locationName
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :name ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Location ;
+        rdfs:range xsd:string ;
+        rdfs:label "location name"@en, "nom du lieu"@fr, "nombre de la ubicación"@es, "nome do local"@pt ;
+        rdfs:comment "The name of a location."@en, "Le nom d'un lieu."@fr, "El nombre de una ubicación."@es, "O nome de um local."@pt ;
+    .
+
+    :locationSession
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :session ;
+        owl:inverseOf :sessionLocation ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Location ;
+        rdfs:range :Session ;
+        rdfs:label "location session"@en, "session du lieu"@fr, "sesión de la ubicación"@es, "sessão do local"@pt ;
+        rdfs:comment "A session of a volunteering activity held at a location."@en, "Une session d'activité bénévole qui se tient dans un lieu."@fr, "Una sesión de una actividad de voluntariado que se celebra en una ubicación."@es, "Uma sessão de uma atividade de voluntariado realizada em um local."@pt ;
+    .
+}

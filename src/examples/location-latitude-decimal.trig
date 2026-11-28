@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2026 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+
+
+## Graph: fails LocationShape, as its latitude is a decimal, not a double
+<https://example.volunteeringdata.io/examples/location-latitude-decimal/0.1.0> {
+    <https://example.volunteeringdata.io/examples/location-latitude-decimal/0.1.0>
+        sh:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> .
+
+
+    ## Location
+    <https://example.org/location/leith-links>
+        a :Location ;
+        :locationName "Leith Links" ;
+        :locationLatitude 55.9701 ;
+        :locationLongitude -3.1640E0 ;
+    .
+}

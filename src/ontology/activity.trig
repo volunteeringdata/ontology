@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix foaf:            <http://xmlns.com/foaf/0.1/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Activity
+        a owl:Class ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Activity"@en, "Activité"@fr, "Actividad"@es, "Atividade"@pt ;
+        rdfs:comment "Any kind of activity that involves volunteers."@en, "Toute activité qui fait appel à des bénévoles."@fr, "Cualquier actividad en la que participan voluntarios."@es, "Qualquer atividade que envolva voluntários."@pt ;
+    .
+
+
+    ## Properties
+    :activityDescription
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :description ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range rdf:langString ;
+        rdfs:label "activity description"@en, "description de l'activité"@fr, "descripción de la actividad"@es, "descrição da atividade"@pt ;
+        rdfs:comment "A text that describes a volunteering activity."@en, "Un texte qui décrit une activité bénévole."@fr, "Un texto que describe una actividad de voluntariado."@es, "Um texto que descreve uma atividade de voluntariado."@pt ;
+    .
+
+    :activityImage
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :image ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range foaf:Image ;
+        rdfs:label "activity image"@en, "image de l'activité"@fr, "imagen de la actividad"@es, "imagem da atividade"@pt ;
+        rdfs:comment "An image that represents a volunteering activity."@en, "Une image qui représente une activité bénévole."@fr, "Una imagen que representa una actividad de voluntariado."@es, "Uma imagem que representa uma atividade de voluntariado."@pt ;
+    .
+
+    :activityOrganisation
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :organisation ;
+        owl:inverseOf :organisationActivity ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range :Organisation ;
+        rdfs:label "activity organisation"@en, "organisation de l'activité"@fr, "organización de la actividad"@es, "organização da atividade"@pt ;
+        rdfs:comment "The organisation that runs a volunteering activity."@en, "L'organisation qui mène une activité bénévole."@fr, "La organización que lleva a cabo una actividad de voluntariado."@es, "A organização que realiza uma atividade de voluntariado."@pt ;
+    .
+
+    :activityPublishEndDate
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :publishEndDate ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range xsd:date ;
+        rdfs:label "activity publication end date"@en, "date de fin de publication de l'activité"@fr, "fecha de fin de publicación de la actividad"@es, "data de fim da publicação da atividade"@pt ;
+        rdfs:comment "The date after which a volunteering activity must no longer be published."@en, "La date après laquelle une activité bénévole ne doit plus être publiée."@fr, "La fecha a partir de la cual una actividad de voluntariado ya no debe publicarse."@es, "A data a partir da qual uma atividade de voluntariado não deve mais ser publicada."@pt ;
+    .
+
+    :activityPublishStartDate
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :publishStartDate ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range xsd:date ;
+        rdfs:label "activity publication start date"@en, "date de début de publication de l'activité"@fr, "fecha de inicio de publicación de la actividad"@es, "data de início da publicação da atividade"@pt ;
+        rdfs:comment "The date from which a volunteering activity can be published."@en, "La date à partir de laquelle une activité bénévole peut être publiée."@fr, "La fecha a partir de la cual se puede publicar una actividad de voluntariado."@es, "A data a partir da qual uma atividade de voluntariado pode ser publicada."@pt ;
+    .
+
+    :activityRequiresEmergencyParticipation
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :requiresEmergencyParticipation ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range xsd:boolean ;
+        rdfs:label "activity requires emergency participation"@en, "l'activité requiert une participation en urgence"@fr, "la actividad requiere participación en emergencias"@es, "a atividade requer participação em emergências"@pt ;
+        rdfs:comment "Whether the volunteers of an activity must be ready to take part in an emergency."@en, "Indique si les bénévoles d'une activité doivent être prêts à intervenir en urgence."@fr, "Indica si los voluntarios de una actividad deben estar preparados para participar en una emergencia."@es, "Indica se os voluntários de uma atividade devem estar prontos para participar em uma emergência."@pt ;
+    .
+
+    :activityRole
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :role ;
+        owl:inverseOf :roleActivity ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range :Role ;
+        rdfs:label "activity role"@en, "rôle de l'activité"@fr, "rol de la actividad"@es, "função da atividade"@pt ;
+        rdfs:comment "A role that volunteers can take on in an activity."@en, "Un rôle que des bénévoles peuvent tenir dans une activité."@fr, "Un rol que los voluntarios pueden asumir en una actividad."@es, "Uma função que os voluntários podem assumir em uma atividade."@pt ;
+    .
+
+    :activitySession
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :session ;
+        owl:inverseOf :sessionActivity ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range :Session ;
+        rdfs:label "activity session"@en, "session de l'activité"@fr, "sesión de la actividad"@es, "sessão da atividade"@pt ;
+        rdfs:comment "A time and place at which a volunteering activity happens."@en, "Un moment et un lieu où se déroule une activité bénévole."@fr, "Un momento y un lugar en que se desarrolla una actividad de voluntariado."@es, "Um horário e um local em que uma atividade de voluntariado acontece."@pt ;
+    .
+
+    :activityTitle
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :title ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Activity ;
+        rdfs:range rdf:langString ;
+        rdfs:label "activity title"@en, "titre de l'activité"@fr, "título de la actividad"@es, "título da atividade"@pt ;
+        rdfs:comment "The title of a volunteering activity."@en, "Le titre d'une activité bénévole."@fr, "El título de una actividad de voluntariado."@es, "O título de uma atividade de voluntariado."@pt ;
+    .
+}

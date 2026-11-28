@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix foaf:            <http://xmlns.com/foaf/0.1/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Role
+        a owl:Class ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Role"@en, "Rôle"@fr, "Rol"@es, "Função"@pt ;
+        rdfs:comment "A role that volunteers can take on in a volunteering activity."@en, "Un rôle que des bénévoles peuvent tenir dans une activité bénévole."@fr, "Un rol que los voluntarios pueden asumir en una actividad de voluntariado."@es, "Uma função que os voluntários podem assumir em uma atividade de voluntariado."@pt ;
+    .
+
+
+    ## Properties
+    :roleAccessibility
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :accessibility ;
+        owl:inverseOf :accessibilityRole ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range :Accessibility ;
+        rdfs:label "role accessibility"@en, "accessibilité du rôle"@fr, "accesibilidad del rol"@es, "acessibilidade da função"@pt ;
+        rdfs:comment "Accessibility information about a volunteering role."@en, "Une information d'accessibilité sur un rôle bénévole."@fr, "Información de accesibilidad sobre un rol de voluntariado."@es, "Uma informação de acessibilidade sobre uma função de voluntariado."@pt ;
+    .
+
+    :roleActivity
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :activity ;
+        owl:inverseOf :activityRole ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range :Activity ;
+        rdfs:label "role activity"@en, "activité du rôle"@fr, "actividad del rol"@es, "atividade da função"@pt ;
+        rdfs:comment "The volunteering activity that a role is part of."@en, "L'activité bénévole dont un rôle fait partie."@fr, "La actividad de voluntariado de la que forma parte un rol."@es, "A atividade de voluntariado da qual uma função faz parte."@pt ;
+    .
+
+    :roleAllowsRemoteParticipation
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :allowsRemoteParticipation ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range xsd:boolean ;
+        rdfs:label "role allows remote participation"@en, "le rôle permet la participation à distance"@fr, "el rol permite la participación a distancia"@es, "a função permite participação remota"@pt ;
+        rdfs:comment "Whether volunteers can take on a role remotely."@en, "Indique si des bénévoles peuvent tenir un rôle à distance."@fr, "Indica si los voluntarios pueden asumir un rol a distancia."@es, "Indica se os voluntários podem assumir uma função remotamente."@pt ;
+    .
+
+    :roleApplyLink
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :applyLink ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range foaf:Document ;
+        rdfs:label "role application link"@en, "lien de candidature au rôle"@fr, "enlace de solicitud del rol"@es, "link de inscrição na função"@pt ;
+        rdfs:comment "The web page where volunteers can apply for a role."@en, "La page web où des bénévoles peuvent poser leur candidature à un rôle."@fr, "La página web donde los voluntarios pueden solicitar un rol."@es, "A página web onde os voluntários podem se inscrever em uma função."@pt ;
+    .
+
+    :roleCommitment
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :commitment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range rdf:langString ;
+        rdfs:label "role commitment"@en, "engagement du rôle"@fr, "compromiso del rol"@es, "compromisso da função"@pt ;
+        rdfs:comment "A description of the time a role asks of volunteers, such as four hours a week."@en, "Une description du temps qu'un rôle demande aux bénévoles, par exemple quatre heures par semaine."@fr, "Una descripción del tiempo que un rol pide a los voluntarios, por ejemplo cuatro horas a la semana."@es, "Uma descrição do tempo que uma função pede aos voluntários, como quatro horas por semana."@pt ;
+    .
+
+    :roleDescription
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :description ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range rdf:langString ;
+        rdfs:label "role description"@en, "description du rôle"@fr, "descripción del rol"@es, "descrição da função"@pt ;
+        rdfs:comment "A text that describes a volunteering role."@en, "Un texte qui décrit un rôle bénévole."@fr, "Un texto que describe un rol de voluntariado."@es, "Um texto que descreve uma função de voluntariado."@pt ;
+    .
+
+    :roleMaximumAge
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :maximumAge ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range xsd:integer ;
+        rdfs:label "role maximum age"@en, "âge maximal pour le rôle"@fr, "edad máxima para el rol"@es, "idade máxima para a função"@pt ;
+        rdfs:comment "The oldest age, in years, at which a person can take on a role."@en, "L'âge le plus élevé, en années, auquel une personne peut tenir un rôle."@fr, "La edad máxima, en años, a la que una persona puede asumir un rol."@es, "A idade máxima, em anos, com a qual uma pessoa pode assumir uma função."@pt ;
+    .
+
+    :roleMinimumAge
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :minimumAge ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range xsd:integer ;
+        rdfs:label "role minimum age"@en, "âge minimal pour le rôle"@fr, "edad mínima para el rol"@es, "idade mínima para a função"@pt ;
+        rdfs:comment "The youngest age, in years, at which a person can take on a role."@en, "L'âge le plus bas, en années, auquel une personne peut tenir un rôle."@fr, "La edad mínima, en años, a la que una persona puede asumir un rol."@es, "A idade mínima, em anos, com a qual uma pessoa pode assumir uma função."@pt ;
+    .
+
+    :roleRequirement
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :requirement ;
+        owl:inverseOf :requirementRole ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range :Requirement ;
+        rdfs:label "role requirement"@en, "exigence du rôle"@fr, "requisito del rol"@es, "requisito da função"@pt ;
+        rdfs:comment "A requirement that volunteers must meet to take on a role."@en, "Une exigence que des bénévoles doivent remplir pour tenir un rôle."@fr, "Un requisito que los voluntarios deben cumplir para asumir un rol."@es, "Um requisito que os voluntários devem cumprir para assumir uma função."@pt ;
+    .
+
+    :roleReward
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :reward ;
+        owl:inverseOf :rewardRole ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range :Reward ;
+        rdfs:label "role reward"@en, "récompense du rôle"@fr, "recompensa del rol"@es, "recompensa da função"@pt ;
+        rdfs:comment "A reward that volunteers get for taking on a role."@en, "Une récompense que des bénévoles reçoivent pour avoir tenu un rôle."@fr, "Una recompensa que reciben los voluntarios por asumir un rol."@es, "Uma recompensa que os voluntários recebem por assumir uma função."@pt ;
+    .
+
+    :roleSkill
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :skill ;
+        owl:inverseOf :skillRole ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range :Skill ;
+        rdfs:label "role skill"@en, "compétence du rôle"@fr, "habilidad del rol"@es, "habilidade da função"@pt ;
+        rdfs:comment "A skill that a role calls for or develops."@en, "Une compétence qu'un rôle demande ou développe."@fr, "Una habilidad que un rol requiere o desarrolla."@es, "Uma habilidade que uma função exige ou desenvolve."@pt ;
+    .
+
+    :roleTitle
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :title ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Role ;
+        rdfs:range rdf:langString ;
+        rdfs:label "role title"@en, "titre du rôle"@fr, "título del rol"@es, "título da função"@pt ;
+        rdfs:comment "The title of a volunteering role."@en, "Le titre d'un rôle bénévole."@fr, "El título de un rol de voluntariado."@es, "O título de uma função de voluntariado."@pt ;
+    .
+}

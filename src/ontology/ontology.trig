@@ -1,0 +1,308 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix dc:              <http://purl.org/dc/terms/>
+prefix foaf:            <http://xmlns.com/foaf/0.1/>
+prefix geo:             <http://www.w3.org/2003/01/geo/wgs84_pos#>
+prefix geosparql:       <http://www.opengis.net/ont/geosparql#>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos:            <http://www.w3.org/2004/02/skos/core#>
+prefix spdx:            <http://spdx.org/rdf/terms#>
+prefix vann:            <http://purl.org/vocab/vann/>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Ontology
+    <https://ns.volunteeringdata.io/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:seeAlso <https://standard.volunteeringdata.io/ontology/> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://ns.volunteeringdata.io/0.1.0> ;
+        rdfs:label "Volunteering and Social Action Ontology"@en, "Ontologie du bénévolat et de l'action sociale"@fr, "Ontología del voluntariado y la acción social"@es, "Ontologia do voluntariado e da ação social"@pt ;
+        dc:title "Volunteering and Social Action Ontology"@en, "Ontologie du bénévolat et de l'action sociale"@fr, "Ontología del voluntariado y la acción social"@es, "Ontologia do voluntariado e da ação social"@pt ;
+        dc:description "Defines a vocabulary to describe volunteering activities, volunteer-involving organisations and volunteering management systems."@en, "Définit un vocabulaire pour décrire les activités bénévoles, les organisations qui font appel à des bénévoles et les systèmes de gestion du bénévolat."@fr, "Define un vocabulario para describir las actividades de voluntariado, las organizaciones que cuentan con voluntarios y los sistemas de gestión del voluntariado."@es, "Define um vocabulário para descrever atividades de voluntariado, organizações que envolvem voluntários e sistemas de gestão de voluntariado."@pt ;
+        dc:creator [ foaf:name "Matthieu Bosquet" ] ;
+        dc:contributor [ foaf:name "Volunteering Data Standard Working Group" ], [ foaf:name "Calum MacÙisdean" ] ;
+        dc:issued "2025-11-20"^^xsd:date ;
+        dc:modified "2026-11-28"^^xsd:date ;
+        dc:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        dc:license <https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/> ;
+        vann:preferredNamespacePrefix "volunteering" ;
+        vann:preferredNamespaceUri "https://ns.volunteeringdata.io/"^^xsd:anyURI ;
+    .
+
+
+    ## Properties
+    :activity
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Activity ;
+        rdfs:label "activity"@en, "activité"@fr, "actividad"@es, "atividade"@pt ;
+        rdfs:comment "A volunteering activity related to a resource."@en, "Une activité bénévole liée à une ressource."@fr, "Una actividad de voluntariado relacionada con un recurso."@es, "Uma atividade de voluntariado relacionada a um recurso."@pt ;
+    .
+
+    :address
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range rdf:langString ;
+        rdfs:label "address"@en, "adresse"@fr, "dirección"@es, "endereço"@pt ;
+        rdfs:comment "The postal address of a place."@en, "L'adresse postale d'un lieu."@fr, "La dirección postal de un lugar."@es, "O endereço postal de um lugar."@pt ;
+    .
+
+    :allowsRemoteParticipation
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:boolean ;
+        rdfs:label "allows remote participation"@en, "permet la participation à distance"@fr, "permite la participación a distancia"@es, "permite participação remota"@pt ;
+        rdfs:comment "Whether volunteers can take part remotely."@en, "Indique si les bénévoles peuvent participer à distance."@fr, "Indica si los voluntarios pueden participar a distancia."@es, "Indica se os voluntários podem participar remotamente."@pt ;
+    .
+
+    :applyLink
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range foaf:Document ;
+        rdfs:label "application link"@en, "lien de candidature"@fr, "enlace de solicitud"@es, "link de inscrição"@pt ;
+        rdfs:comment "The web page where volunteers can apply."@en, "La page web où les bénévoles peuvent poser leur candidature."@fr, "La página web donde los voluntarios pueden presentar su solicitud."@es, "A página web onde os voluntários podem se inscrever."@pt ;
+    .
+
+    :charityRegistration
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :CharityRegistration ;
+        rdfs:label "charity registration"@en, "enregistrement caritatif"@fr, "registro benéfico"@es, "registro beneficente"@pt ;
+        rdfs:comment "A charity registration related to a resource."@en, "Un enregistrement caritatif lié à une ressource."@fr, "Un registro benéfico relacionado con un recurso."@es, "Um registro beneficente relacionado a um recurso."@pt ;
+    .
+
+    :commitment
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range rdf:langString ;
+        rdfs:label "commitment"@en, "engagement"@fr, "compromiso"@es, "compromisso"@pt ;
+        rdfs:comment "A description of the time volunteers are expected to give, such as four hours a week."@en, "Une description du temps que les bénévoles sont censés donner, par exemple quatre heures par semaine."@fr, "Una descripción del tiempo que se espera que dediquen los voluntarios, por ejemplo cuatro horas a la semana."@es, "Uma descrição do tempo que se espera que os voluntários dediquem, como quatro horas por semana."@pt ;
+    .
+
+    :conformsTo
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf dc:conformsTo ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range dc:Standard ;
+        rdfs:label "conforms to"@en, "conforme à"@fr, "conforme a"@es, "em conformidade com"@pt ;
+        rdfs:comment "The standard that data about volunteering conforms to."@en, "La norme à laquelle se conforment des données sur le bénévolat."@fr, "La norma a la que se ajustan los datos sobre voluntariado."@es, "O padrão ao qual os dados sobre voluntariado estão em conformidade."@pt ;
+    .
+
+    :description
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf dc:description ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range rdf:langString ;
+        rdfs:label "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
+        rdfs:comment "A text that describes a resource."@en, "Un texte qui décrit une ressource."@fr, "Un texto que describe un recurso."@es, "Um texto que descreve um recurso."@pt ;
+    .
+
+    :geometry
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf geosparql:hasGeometry ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range geosparql:Geometry ;
+        rdfs:label "geometry"@en, "géométrie"@fr, "geometría"@es, "geometria"@pt ;
+        rdfs:comment "The spatial extent of a place, as an OGC GeoSPARQL geometry."@en, "L'étendue spatiale d'un lieu, sous forme de géométrie OGC GeoSPARQL."@fr, "La extensión espacial de un lugar, como geometría OGC GeoSPARQL."@es, "A extensão espacial de um lugar, como geometria OGC GeoSPARQL."@pt ;
+        rdfs:seeAlso <https://opengeospatial.github.io/ogc-geosparql/> ;
+    .
+
+    :image
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf foaf:depiction ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range foaf:Image ;
+        rdfs:label "image"@en, "image"@fr, "imagen"@es, "imagem"@pt ;
+        rdfs:comment "An image that represents a resource."@en, "Une image qui représente une ressource."@fr, "Una imagen que representa un recurso."@es, "Uma imagem que representa um recurso."@pt ;
+    .
+
+    :latitude
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf geo:lat ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:double ;
+        rdfs:label "latitude"@en, "latitude"@fr, "latitud"@es, "latitude"@pt ;
+        rdfs:comment "The WGS84 latitude of a place, in decimal degrees."@en, "La latitude WGS84 d'un lieu, en degrés décimaux."@fr, "La latitud WGS84 de un lugar, en grados decimales."@es, "A latitude WGS84 de um lugar, em graus decimais."@pt ;
+        rdfs:seeAlso <https://www.w3.org/2003/01/geo/wgs84_pos> ;
+    .
+
+    :license
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf spdx:licenseId ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:string ;
+        rdfs:label "licence"@en, "licence"@fr, "licencia"@es, "licença"@pt ;
+        rdfs:comment "The SPDX identifier of the licence of data about volunteering."@en, "L'identifiant SPDX de la licence de données sur le bénévolat."@fr, "El identificador SPDX de la licencia de los datos sobre voluntariado."@es, "O identificador SPDX da licença dos dados sobre voluntariado."@pt ;
+    .
+
+    :location
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf geo:location ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Location ;
+        rdfs:label "location"@en, "lieu"@fr, "ubicación"@es, "local"@pt ;
+        rdfs:comment "A place related to a resource."@en, "Un lieu lié à une ressource."@fr, "Un lugar relacionado con un recurso."@es, "Um lugar relacionado a um recurso."@pt ;
+    .
+
+    :longitude
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf geo:long ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:double ;
+        rdfs:label "longitude"@en, "longitude"@fr, "longitud"@es, "longitude"@pt ;
+        rdfs:comment "The WGS84 longitude of a place, in decimal degrees."@en, "La longitude WGS84 d'un lieu, en degrés décimaux."@fr, "La longitud WGS84 de un lugar, en grados decimales."@es, "A longitude WGS84 de um lugar, em graus decimais."@pt ;
+        rdfs:seeAlso <https://www.w3.org/2003/01/geo/wgs84_pos> ;
+    .
+
+    :maximumAge
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:integer ;
+        rdfs:label "maximum age"@en, "âge maximal"@fr, "edad máxima"@es, "idade máxima"@pt ;
+        rdfs:comment "The oldest age, in years, at which a person can volunteer."@en, "L'âge le plus élevé, en années, auquel une personne peut faire du bénévolat."@fr, "La edad máxima, en años, a la que una persona puede hacer voluntariado."@es, "A idade máxima, em anos, com a qual uma pessoa pode ser voluntária."@pt ;
+    .
+
+    :minimumAge
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:integer ;
+        rdfs:label "minimum age"@en, "âge minimal"@fr, "edad mínima"@es, "idade mínima"@pt ;
+        rdfs:comment "The youngest age, in years, at which a person can volunteer."@en, "L'âge le plus bas, en années, auquel une personne peut faire du bénévolat."@fr, "La edad mínima, en años, a la que una persona puede hacer voluntariado."@es, "A idade mínima, em anos, com a qual uma pessoa pode ser voluntária."@pt ;
+    .
+
+    :modified
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf dc:modified ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:date ;
+        rdfs:label "modification date"@en, "date de modification"@fr, "fecha de modificación"@es, "data de modificação"@pt ;
+        rdfs:comment "The date data about volunteering was last changed."@en, "La date de la dernière modification de données sur le bénévolat."@fr, "La fecha en que se modificaron por última vez los datos sobre voluntariado."@es, "A data da última alteração dos dados sobre voluntariado."@pt ;
+    .
+
+    :name
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:string ;
+        rdfs:label "name"@en, "nom"@fr, "nombre"@es, "nome"@pt ;
+        rdfs:comment "The name of a resource."@en, "Le nom d'une ressource."@fr, "El nombre de un recurso."@es, "O nome de um recurso."@pt ;
+    .
+
+    :organisation
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Organisation ;
+        rdfs:label "organisation"@en, "organisation"@fr, "organización"@es, "organização"@pt ;
+        rdfs:comment "A volunteer-involving organisation related to a resource."@en, "Une organisation qui fait appel à des bénévoles, liée à une ressource."@fr, "Una organización que cuenta con voluntarios, relacionada con un recurso."@es, "Uma organização que envolve voluntários, relacionada a um recurso."@pt ;
+    .
+
+    :publishEndDate
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:date ;
+        rdfs:label "publication end date"@en, "date de fin de publication"@fr, "fecha de fin de publicación"@es, "data de fim da publicação"@pt ;
+        rdfs:comment "The date after which data must no longer be published."@en, "La date après laquelle des données ne doivent plus être publiées."@fr, "La fecha a partir de la cual los datos ya no deben publicarse."@es, "A data a partir da qual os dados não devem mais ser publicados."@pt ;
+    .
+
+    :publisher
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf dc:publisher ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range dc:Agent ;
+        rdfs:label "publisher"@en, "éditeur"@fr, "editor"@es, "publicador"@pt ;
+        rdfs:comment "The agent that publishes data about volunteering."@en, "L'agent qui publie des données sur le bénévolat."@fr, "El agente que publica datos sobre voluntariado."@es, "O agente que publica dados sobre voluntariado."@pt ;
+    .
+
+    :publishStartDate
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:date ;
+        rdfs:label "publication start date"@en, "date de début de publication"@fr, "fecha de inicio de publicación"@es, "data de início da publicação"@pt ;
+        rdfs:comment "The date from which data can be published."@en, "La date à partir de laquelle des données peuvent être publiées."@fr, "La fecha a partir de la cual se pueden publicar los datos."@es, "A data a partir da qual os dados podem ser publicados."@pt ;
+    .
+
+    :registrar
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range foaf:Organization ;
+        rdfs:label "registrar"@en, "organisme d'enregistrement"@fr, "organismo de registro"@es, "órgão de registro"@pt ;
+        rdfs:comment "The body that keeps a register, such as a charity regulator."@en, "L'organisme qui tient un registre, comme un régulateur des organismes caritatifs."@fr, "El organismo que lleva un registro, como un regulador de organizaciones benéficas."@es, "O órgão que mantém um registro, como um regulador de entidades beneficentes."@pt ;
+    .
+
+    :registrationNumber
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:string ;
+        rdfs:label "registration number"@en, "numéro d'enregistrement"@fr, "número de registro"@es, "número de registro"@pt ;
+        rdfs:comment "The identifier a register gives to what it registers."@en, "L'identifiant qu'un registre attribue à ce qu'il enregistre."@fr, "El identificador que un registro asigna a lo que registra."@es, "O identificador que um registro atribui ao que registra."@pt ;
+    .
+
+    :relatedConcept
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range skos:Concept ;
+        rdfs:label "related concept"@en, "concept associé"@fr, "concepto relacionado"@es, "conceito relacionado"@pt ;
+        rdfs:comment "A concept from the volunteering taxonomy related to a resource."@en, "Un concept de la taxonomie du bénévolat lié à une ressource."@fr, "Un concepto de la taxonomía del voluntariado relacionado con un recurso."@es, "Um conceito da taxonomia do voluntariado relacionado a um recurso."@pt ;
+    .
+
+    :requiresEmergencyParticipation
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range xsd:boolean ;
+        rdfs:label "requires emergency participation"@en, "requiert une participation en urgence"@fr, "requiere participación en emergencias"@es, "requer participação em emergências"@pt ;
+        rdfs:comment "Whether volunteers must be ready to take part in an emergency."@en, "Indique si les bénévoles doivent être prêts à intervenir en urgence."@fr, "Indica si los voluntarios deben estar preparados para participar en una emergencia."@es, "Indica se os voluntários devem estar prontos para participar em uma emergência."@pt ;
+    .
+
+    :role
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Role ;
+        rdfs:label "role"@en, "rôle"@fr, "rol"@es, "função"@pt ;
+        rdfs:comment "A volunteering role related to a resource."@en, "Un rôle bénévole lié à une ressource."@fr, "Un rol de voluntariado relacionado con un recurso."@es, "Uma função de voluntariado relacionada a um recurso."@pt ;
+    .
+
+    :session
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Session ;
+        rdfs:label "session"@en, "session"@fr, "sesión"@es, "sessão"@pt ;
+        rdfs:comment "A session of a volunteering activity related to a resource."@en, "Une session d'activité bénévole liée à une ressource."@fr, "Una sesión de una actividad de voluntariado relacionada con un recurso."@es, "Uma sessão de uma atividade de voluntariado relacionada a um recurso."@pt ;
+    .
+
+    :time
+        a owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range :Time ;
+        rdfs:label "time"@en, "horaire"@fr, "horario"@es, "horário"@pt ;
+        rdfs:comment "A time related to a resource."@en, "Un horaire lié à une ressource."@fr, "Un horario relacionado con un recurso."@es, "Um horário relacionado a um recurso."@pt ;
+    .
+
+    :title
+        a owl:DatatypeProperty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range rdf:langString ;
+        rdfs:label "title"@en, "titre"@fr, "título"@es, "título"@pt ;
+        rdfs:comment "The title of a resource."@en, "Le titre d'une ressource."@fr, "El título de un recurso."@es, "O título de um recurso."@pt ;
+    .
+
+    :website
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf foaf:page ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:range foaf:Document ;
+        rdfs:label "website"@en, "site web"@fr, "sitio web"@es, "site"@pt ;
+        rdfs:comment "A web page about a resource."@en, "Une page web sur une ressource."@fr, "Una página web sobre un recurso."@es, "Uma página web sobre um recurso."@pt ;
+    .
+}

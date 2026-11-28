@@ -1,0 +1,408 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2026 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/shapes/>
+prefix dc:              <http://purl.org/dc/terms/>
+prefix foaf:            <http://xmlns.com/foaf/0.1/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix vann:            <http://purl.org/vocab/vann/>
+prefix volunteering:    <https://ns.volunteeringdata.io/>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/shapes/0.1.0> {
+    ## Ontology
+    <https://ns.volunteeringdata.io/shapes/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:seeAlso <https://standard.volunteeringdata.io/ontology/> ;
+        owl:imports <https://ns.volunteeringdata.io/0.1.0> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+        dc:title "Volunteering and Social Action Shapes"@en, "Formes du bénévolat et de l'action sociale"@fr, "Formas del voluntariado y la acción social"@es, "Formas do voluntariado e da ação social"@pt ;
+        dc:description "SHACL shapes that check data described with the Volunteering and Social Action Ontology."@en, "Des formes SHACL qui vérifient les données décrites avec l'ontologie du bénévolat et de l'action sociale."@fr, "Formas SHACL que comprueban los datos descritos con la ontología del voluntariado y la acción social."@es, "Formas SHACL que verificam os dados descritos com a ontologia do voluntariado e da ação social."@pt ;
+        dc:creator [ foaf:name "Matthieu Bosquet" ] ;
+        dc:issued "2026-11-28"^^xsd:date ;
+        dc:modified "2026-11-28"^^xsd:date ;
+        dc:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        dc:license <https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/> ;
+        vann:preferredNamespacePrefix "volunteering-shapes" ;
+        vann:preferredNamespaceUri "https://ns.volunteeringdata.io/shapes/"^^xsd:anyURI ;
+    .
+
+
+    ## Shapes
+    :AccessibilityShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Accessibility ;
+        sh:targetSubjectsOf volunteering:accessibilityRole ;
+        rdfs:label "Accessibility shape"@en, "Forme d'information d'accessibilité"@fr, "Forma de información de accesibilidad"@es, "Forma de informação de acessibilidade"@pt ;
+        rdfs:comment "The constraints on the description of accessibility information."@en, "Les contraintes sur la description d'une information d'accessibilité."@fr, "Las restricciones sobre la descripción de la información de accesibilidad."@es, "As restrições sobre a descrição de uma informação de acessibilidade."@pt ;
+        sh:property [
+            sh:path volunteering:accessibilityRole ;
+            sh:name "role"@en, "rôle"@fr, "rol"@es, "função"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :ActivityShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Activity ;
+        sh:targetSubjectsOf
+            volunteering:activityDescription,
+            volunteering:activityImage,
+            volunteering:activityOrganisation,
+            volunteering:activityPublishEndDate,
+            volunteering:activityPublishStartDate,
+            volunteering:activityRequiresEmergencyParticipation,
+            volunteering:activityRole,
+            volunteering:activitySession,
+            volunteering:activityTitle ;
+        rdfs:label "Activity shape"@en, "Forme d'activité"@fr, "Forma de actividad"@es, "Forma de atividade"@pt ;
+        rdfs:comment "The constraints on the description of a volunteering activity."@en, "Les contraintes sur la description d'une activité bénévole."@fr, "Las restricciones sobre la descripción de una actividad de voluntariado."@es, "As restrições sobre a descrição de uma atividade de voluntariado."@pt ;
+        sh:property [
+            sh:path volunteering:activityDescription ;
+            sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path volunteering:activityImage ;
+            sh:name "image"@en, "image"@fr, "imagen"@es, "imagem"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path volunteering:activityOrganisation ;
+            sh:name "organisation"@en, "organisation"@fr, "organización"@es, "organização"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:activityPublishEndDate ;
+            sh:name "publication end date"@en, "date de fin de publication"@fr, "fecha de fin de publicación"@es, "data de fim da publicação"@pt ;
+            sh:datatype xsd:date ;
+        ], [
+            sh:path volunteering:activityPublishStartDate ;
+            sh:name "publication start date"@en, "date de début de publication"@fr, "fecha de inicio de publicación"@es, "data de início da publicação"@pt ;
+            sh:datatype xsd:date ;
+        ], [
+            sh:path volunteering:activityRequiresEmergencyParticipation ;
+            sh:name "requires emergency participation"@en, "requiert une participation en urgence"@fr, "requiere participación en emergencias"@es, "requer participação em emergências"@pt ;
+            sh:datatype xsd:boolean ;
+        ], [
+            sh:path volunteering:activityRole ;
+            sh:name "role"@en, "rôle"@fr, "rol"@es, "função"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:activitySession ;
+            sh:name "session"@en, "session"@fr, "sesión"@es, "sessão"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:activityTitle ;
+            sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
+            sh:datatype rdf:langString ;
+        ] ;
+    .
+
+    :CauseShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Cause ;
+        sh:targetSubjectsOf volunteering:causeOrganisation ;
+        rdfs:label "Cause shape"@en, "Forme de cause"@fr, "Forma de causa"@es, "Forma de causa"@pt ;
+        rdfs:comment "The constraints on the description of a charitable cause."@en, "Les contraintes sur la description d'une cause caritative."@fr, "Las restricciones sobre la descripción de una causa benéfica."@es, "As restrições sobre a descrição de uma causa beneficente."@pt ;
+        sh:property [
+            sh:path volunteering:causeOrganisation ;
+            sh:name "organisation"@en, "organisation"@fr, "organización"@es, "organização"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :CharityRegistrationShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:CharityRegistration ;
+        sh:targetSubjectsOf
+            volunteering:charityRegistrationOrganisation,
+            volunteering:charityRegistrationRegistrar,
+            volunteering:charityRegistrationRegistrationNumber ;
+        rdfs:label "Charity registration shape"@en, "Forme d'enregistrement caritatif"@fr, "Forma de registro benéfico"@es, "Forma de registro beneficente"@pt ;
+        rdfs:comment "The constraints on the description of a charity registration."@en, "Les contraintes sur la description d'un enregistrement caritatif."@fr, "Las restricciones sobre la descripción de un registro benéfico."@es, "As restrições sobre a descrição de um registro beneficente."@pt ;
+        sh:property [
+            sh:path volunteering:charityRegistrationOrganisation ;
+            sh:name "organisation"@en, "organisation"@fr, "organización"@es, "organização"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:charityRegistrationRegistrar ;
+            sh:name "registrar"@en, "organisme d'enregistrement"@fr, "organismo de registro"@es, "órgão de registro"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:charityRegistrationRegistrationNumber ;
+            sh:name "registration number"@en, "numéro d'enregistrement"@fr, "número de registro"@es, "número de registro"@pt ;
+            sh:datatype xsd:string ;
+        ] ;
+    .
+
+    :LocationShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Location ;
+        sh:targetSubjectsOf
+            volunteering:locationAddress,
+            volunteering:locationGeometry,
+            volunteering:locationLatitude,
+            volunteering:locationLongitude,
+            volunteering:locationName,
+            volunteering:locationSession ;
+        rdfs:label "Location shape"@en, "Forme de lieu"@fr, "Forma de ubicación"@es, "Forma de local"@pt ;
+        rdfs:comment "The constraints on the description of a location."@en, "Les contraintes sur la description d'un lieu."@fr, "Las restricciones sobre la descripción de una ubicación."@es, "As restrições sobre a descrição de um local."@pt ;
+        sh:property [
+            sh:path volunteering:locationAddress ;
+            sh:name "address"@en, "adresse"@fr, "dirección"@es, "endereço"@pt ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path volunteering:locationGeometry ;
+            sh:name "geometry"@en, "géométrie"@fr, "geometría"@es, "geometria"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:locationLatitude ;
+            sh:name "latitude"@en, "latitude"@fr, "latitud"@es, "latitude"@pt ;
+            sh:datatype xsd:double ;
+        ], [
+            sh:path volunteering:locationLongitude ;
+            sh:name "longitude"@en, "longitude"@fr, "longitud"@es, "longitude"@pt ;
+            sh:datatype xsd:double ;
+        ], [
+            sh:path volunteering:locationName ;
+            sh:name "name"@en, "nom"@fr, "nombre"@es, "nome"@pt ;
+            sh:datatype xsd:string ;
+        ], [
+            sh:path volunteering:locationSession ;
+            sh:name "session"@en, "session"@fr, "sesión"@es, "sessão"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :OrganisationShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Organisation ;
+        sh:targetSubjectsOf
+            volunteering:organisationActivity,
+            volunteering:organisationCause,
+            volunteering:organisationCharityRegistration,
+            volunteering:organisationDescription,
+            volunteering:organisationImage,
+            volunteering:organisationName,
+            volunteering:organisationWebsite ;
+        rdfs:label "Organisation shape"@en, "Forme d'organisation"@fr, "Forma de organización"@es, "Forma de organização"@pt ;
+        rdfs:comment "The constraints on the description of a volunteer-involving organisation."@en, "Les contraintes sur la description d'une organisation qui fait appel à des bénévoles."@fr, "Las restricciones sobre la descripción de una organización que cuenta con voluntarios."@es, "As restrições sobre a descrição de uma organização que envolve voluntários."@pt ;
+        sh:property [
+            sh:path volunteering:organisationActivity ;
+            sh:name "activity"@en, "activité"@fr, "actividad"@es, "atividade"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:organisationCause ;
+            sh:name "charitable cause"@en, "cause caritative"@fr, "causa benéfica"@es, "causa beneficente"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path volunteering:organisationCharityRegistration ;
+            sh:name "charity registration"@en, "enregistrement caritatif"@fr, "registro benéfico"@es, "registro beneficente"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:organisationDescription ;
+            sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path volunteering:organisationImage ;
+            sh:name "image"@en, "image"@fr, "imagen"@es, "imagem"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path volunteering:organisationName ;
+            sh:name "name"@en, "nom"@fr, "nombre"@es, "nome"@pt ;
+            sh:datatype xsd:string ;
+        ], [
+            sh:path volunteering:organisationWebsite ;
+            sh:name "website"@en, "site web"@fr, "sitio web"@es, "site"@pt ;
+            sh:nodeKind sh:IRI ;
+        ] ;
+    .
+
+    :RequirementShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Requirement ;
+        sh:targetSubjectsOf volunteering:requirementRole ;
+        rdfs:label "Requirement shape"@en, "Forme d'exigence"@fr, "Forma de requisito"@es, "Forma de requisito"@pt ;
+        rdfs:comment "The constraints on the description of a requirement."@en, "Les contraintes sur la description d'une exigence."@fr, "Las restricciones sobre la descripción de un requisito."@es, "As restrições sobre a descrição de um requisito."@pt ;
+        sh:property [
+            sh:path volunteering:requirementRole ;
+            sh:name "role"@en, "rôle"@fr, "rol"@es, "função"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :RewardShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Reward ;
+        sh:targetSubjectsOf volunteering:rewardRole ;
+        rdfs:label "Reward shape"@en, "Forme de récompense"@fr, "Forma de recompensa"@es, "Forma de recompensa"@pt ;
+        rdfs:comment "The constraints on the description of a reward."@en, "Les contraintes sur la description d'une récompense."@fr, "Las restricciones sobre la descripción de una recompensa."@es, "As restrições sobre a descrição de uma recompensa."@pt ;
+        sh:property [
+            sh:path volunteering:rewardRole ;
+            sh:name "role"@en, "rôle"@fr, "rol"@es, "função"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :RoleShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Role ;
+        sh:targetSubjectsOf
+            volunteering:roleAccessibility,
+            volunteering:roleActivity,
+            volunteering:roleAllowsRemoteParticipation,
+            volunteering:roleApplyLink,
+            volunteering:roleCommitment,
+            volunteering:roleDescription,
+            volunteering:roleMaximumAge,
+            volunteering:roleMinimumAge,
+            volunteering:roleRequirement,
+            volunteering:roleReward,
+            volunteering:roleSkill,
+            volunteering:roleTitle ;
+        rdfs:label "Role shape"@en, "Forme de rôle"@fr, "Forma de rol"@es, "Forma de função"@pt ;
+        rdfs:comment "The constraints on the description of a volunteering role."@en, "Les contraintes sur la description d'un rôle bénévole."@fr, "Las restricciones sobre la descripción de un rol de voluntariado."@es, "As restrições sobre a descrição de uma função de voluntariado."@pt ;
+        sh:property [
+            sh:path volunteering:roleAccessibility ;
+            sh:name "accessibility information"@en, "informations d'accessibilité"@fr, "información de accesibilidad"@es, "informações de acessibilidade"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path volunteering:roleActivity ;
+            sh:name "activity"@en, "activité"@fr, "actividad"@es, "atividade"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:roleAllowsRemoteParticipation ;
+            sh:name "allows remote participation"@en, "permet la participation à distance"@fr, "permite la participación a distancia"@es, "permite participação remota"@pt ;
+            sh:datatype xsd:boolean ;
+        ], [
+            sh:path volunteering:roleApplyLink ;
+            sh:name "application link"@en, "lien de candidature"@fr, "enlace de solicitud"@es, "link de inscrição"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path volunteering:roleCommitment ;
+            sh:name "commitment"@en, "engagement"@fr, "compromiso"@es, "compromisso"@pt ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path volunteering:roleDescription ;
+            sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path volunteering:roleMaximumAge ;
+            sh:name "maximum age"@en, "âge maximal"@fr, "edad máxima"@es, "idade máxima"@pt ;
+            sh:datatype xsd:integer ;
+            sh:minInclusive 0 ;
+        ], [
+            sh:path volunteering:roleMinimumAge ;
+            sh:name "minimum age"@en, "âge minimal"@fr, "edad mínima"@es, "idade mínima"@pt ;
+            sh:datatype xsd:integer ;
+            sh:minInclusive 0 ;
+        ], [
+            sh:path volunteering:roleRequirement ;
+            sh:name "requirement"@en, "exigence"@fr, "requisito"@es, "requisito"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path volunteering:roleReward ;
+            sh:name "reward"@en, "récompense"@fr, "recompensa"@es, "recompensa"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path volunteering:roleSkill ;
+            sh:name "skill"@en, "compétence"@fr, "habilidad"@es, "habilidade"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path volunteering:roleTitle ;
+            sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
+            sh:datatype rdf:langString ;
+        ] ;
+    .
+
+    :SessionShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Session ;
+        sh:targetSubjectsOf
+            volunteering:sessionActivity,
+            volunteering:sessionLocation,
+            volunteering:sessionTime ;
+        rdfs:label "Session shape"@en, "Forme de session"@fr, "Forma de sesión"@es, "Forma de sessão"@pt ;
+        rdfs:comment "The constraints on the description of a session of a volunteering activity."@en, "Les contraintes sur la description d'une session d'activité bénévole."@fr, "Las restricciones sobre la descripción de una sesión de una actividad de voluntariado."@es, "As restrições sobre a descrição de uma sessão de uma atividade de voluntariado."@pt ;
+        sh:property [
+            sh:path volunteering:sessionActivity ;
+            sh:name "activity"@en, "activité"@fr, "actividad"@es, "atividade"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:sessionLocation ;
+            sh:name "location"@en, "lieu"@fr, "ubicación"@es, "local"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:sessionTime ;
+            sh:name "time"@en, "horaire"@fr, "horario"@es, "horário"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :SkillShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Skill ;
+        sh:targetSubjectsOf volunteering:skillRole ;
+        rdfs:label "Skill shape"@en, "Forme de compétence"@fr, "Forma de habilidad"@es, "Forma de habilidade"@pt ;
+        rdfs:comment "The constraints on the description of a skill."@en, "Les contraintes sur la description d'une compétence."@fr, "Las restricciones sobre la descripción de una habilidad."@es, "As restrições sobre a descrição de uma habilidade."@pt ;
+        sh:property [
+            sh:path volunteering:skillRole ;
+            sh:name "role"@en, "rôle"@fr, "rol"@es, "função"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :TimeShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:Time ;
+        sh:targetSubjectsOf
+            volunteering:timeBeginning,
+            volunteering:timeEnd,
+            volunteering:timeSession ;
+        rdfs:label "Time shape"@en, "Forme d'horaire"@fr, "Forma de horario"@es, "Forma de horário"@pt ;
+        rdfs:comment "The constraints on the description of the time of a volunteering activity."@en, "Les contraintes sur la description de l'horaire d'une activité bénévole."@fr, "Las restricciones sobre la descripción del horario de una actividad de voluntariado."@es, "As restrições sobre a descrição do horário de uma atividade de voluntariado."@pt ;
+        sh:property [
+            sh:path volunteering:timeBeginning ;
+            sh:name "beginning"@en, "début"@fr, "inicio"@es, "início"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:timeEnd ;
+            sh:name "end"@en, "fin"@fr, "fin"@es, "fim"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ], [
+            sh:path volunteering:timeSession ;
+            sh:name "session"@en, "session"@fr, "sesión"@es, "sessão"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :WeekdayTimePeriodShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        sh:targetClass volunteering:WeekdayTimePeriod ;
+        rdfs:label "Weekday time period shape"@en, "Forme de créneau hebdomadaire"@fr, "Forma de franja horaria semanal"@es, "Forma de período semanal"@pt ;
+        rdfs:comment "The constraints on the description of a period within a day of the week."@en, "Les contraintes sur la description d'un créneau dans un jour de la semaine."@fr, "Las restricciones sobre la descripción de una franja horaria de un día de la semana."@es, "As restrições sobre a descrição de um período em um dia da semana."@pt ;
+    .
+}

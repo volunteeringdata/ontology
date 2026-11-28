@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos:            <http://www.w3.org/2004/02/skos/core#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Accessibility
+        a skos:Concept, owl:Class ;
+        rdfs:subClassOf skos:Concept ;
+        skos:topConceptOf :Taxonomy ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:prefLabel "Accessibility"@en, "Accessibilité"@fr, "Accesibilidad"@es, "Acessibilidade"@pt ;
+        skos:definition "Any accessibility information related to volunteering activities."@en, "Toute information d'accessibilité relative aux activités de bénévolat."@fr, "Cualquier información de accesibilidad relacionada con las actividades de voluntariado."@es, "Qualquer informação de acessibilidade relacionada às atividades de voluntariado."@pt ;
+    .
+
+
+    ## Concepts
+    :AgeRequirements
+        a skos:Concept ;
+        skos:broader :Accessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Age requirements"@en, "Conditions d'âge"@fr, "Requisitos de edad"@es, "Requisitos de idade"@pt ;
+        skos:definition "Any information regarding specific ages or ranges of ages required or disallowed from an activity."@en, "Toute information sur les âges ou tranches d'âge requis pour une activité ou qui en sont exclus."@fr, "Cualquier información sobre las edades o rangos de edad requeridos para una actividad o excluidos de ella."@es, "Qualquer informação sobre idades ou faixas etárias exigidas para uma atividade ou dela excluídas."@pt ;
+    .
+
+    :DigitalAccessibility
+        a skos:Concept ;
+        skos:broader :Accessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Digital accessibility"@en, "Accessibilité numérique"@fr, "Accesibilidad digital"@es, "Acessibilidade digital"@pt ;
+        skos:definition "Any accessibility information regarding digital requirements for an activity."@en, "Toute information d'accessibilité concernant les exigences numériques d'une activité."@fr, "Cualquier información de accesibilidad sobre los requisitos digitales de una actividad."@es, "Qualquer informação de acessibilidade sobre os requisitos digitais de uma atividade."@pt ;
+    .
+
+    :ExpensesPaid
+        a skos:Concept ;
+        skos:broader :Accessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Expenses paid"@en, "Frais remboursés"@fr, "Gastos reembolsados"@es, "Despesas reembolsadas"@pt ;
+        skos:definition "Any information regarding reimbursement for activity or role-related expenses."@en, "Toute information sur le remboursement des frais liés à une activité ou à un rôle."@fr, "Cualquier información sobre el reembolso de los gastos relacionados con una actividad o una función."@es, "Qualquer informação sobre o reembolso de despesas relacionadas a uma atividade ou função."@pt ;
+    .
+
+    :LanguageRequirements
+        a skos:Concept ;
+        skos:broader :Accessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Language requirements"@en, "Exigences linguistiques"@fr, "Requisitos lingüísticos"@es, "Requisitos linguísticos"@pt ;
+        skos:definition "Any language information for an activity, including required language(s) and translation services available."@en, "Toute information linguistique sur une activité, notamment la ou les langues requises et les services de traduction disponibles."@fr, "Cualquier información lingüística sobre una actividad, incluidos los idiomas requeridos y los servicios de traducción disponibles."@es, "Qualquer informação linguística sobre uma atividade, incluindo os idiomas exigidos e os serviços de tradução disponíveis."@pt ;
+    .
+
+    :PhysicalAccessibility
+        a skos:Concept ;
+        skos:broader :Accessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Physical accessibility"@en, "Accessibilité physique"@fr, "Accesibilidad física"@es, "Acessibilidade física"@pt ;
+        skos:definition "Any accessibility information regarding physical ability required for an activity."@en, "Toute information d'accessibilité concernant les capacités physiques requises pour une activité."@fr, "Cualquier información de accesibilidad sobre la capacidad física requerida para una actividad."@es, "Qualquer informação de acessibilidade sobre a capacidade física exigida para uma atividade."@pt ;
+    .
+
+    :WifiUsage
+        a skos:Concept ;
+        skos:broader :DigitalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Wifi usage"@en, "Utilisation du wifi"@fr, "Uso de wifi"@es, "Uso de wi-fi"@pt ;
+        skos:definition "Any information on wifi usage necessary for an activity."@en, "Toute information sur l'utilisation du wifi nécessaire à une activité."@fr, "Cualquier información sobre el uso de wifi necesario para una actividad."@es, "Qualquer informação sobre o uso de wi-fi necessário para uma atividade."@pt ;
+    .
+
+    :TechnologyRequirements
+        a skos:Concept ;
+        skos:broader :DigitalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Technology requirements"@en, "Exigences technologiques"@fr, "Requisitos tecnológicos"@es, "Requisitos tecnológicos"@pt ;
+        skos:definition "Any information on devices (laptop, phone, smartphone) and software required for an activity."@en, "Toute information sur les appareils (ordinateur portable, téléphone, smartphone) et les logiciels requis pour une activité."@fr, "Cualquier información sobre los dispositivos (portátil, teléfono, smartphone) y el software necesarios para una actividad."@es, "Qualquer informação sobre os dispositivos (notebook, telefone, smartphone) e os softwares necessários para uma atividade."@pt ;
+    .
+
+    :TechnologyAvailability
+        a skos:Concept ;
+        skos:broader :DigitalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Technology availability"@en, "Technologies disponibles"@fr, "Tecnología disponible"@es, "Tecnologia disponível"@pt ;
+        skos:definition "Any information on supplementary accessibility software available in activities (screen readers, captioning)."@en, "Toute information sur les logiciels d'accessibilité complémentaires disponibles lors des activités (lecteurs d'écran, sous-titrage)."@fr, "Cualquier información sobre el software de accesibilidad complementario disponible en las actividades (lectores de pantalla, subtitulado)."@es, "Qualquer informação sobre softwares de acessibilidade complementares disponíveis nas atividades (leitores de tela, legendagem)."@pt ;
+    .
+
+    :RemoteAccessibility
+        a skos:Concept ;
+        skos:broader :PhysicalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Remote accessibility"@en, "Accessibilité à distance"@fr, "Accesibilidad a distancia"@es, "Acessibilidade remota"@pt ;
+        skos:definition "Any accommodations available for remote participation in an activity."@en, "Tout aménagement disponible pour participer à distance à une activité."@fr, "Cualquier adaptación disponible para participar a distancia en una actividad."@es, "Qualquer adaptação disponível para a participação remota em uma atividade."@pt ;
+    .
+
+    :BuildingAccessibilityFeatures
+        a skos:Concept ;
+        skos:broader :PhysicalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Building accessibility features"@en, "Équipements d'accessibilité du bâtiment"@fr, "Características de accesibilidad del edificio"@es, "Recursos de acessibilidade do edifício"@pt ;
+        skos:definition "Any information on building accessibility features for mobility aid users and accessible gender, faith, etc. rooms."@en, "Toute information sur les équipements d'accessibilité du bâtiment pour les utilisateurs d'aides à la mobilité, ainsi que sur les salles accessibles (non genrées, de culte, etc.)."@fr, "Cualquier información sobre las características de accesibilidad del edificio para usuarios de ayudas a la movilidad y sobre las salas accesibles (de género neutro, de oración, etc.)."@es, "Qualquer informação sobre os recursos de acessibilidade do edifício para usuários de dispositivos de mobilidade e sobre as salas acessíveis (de gênero neutro, de oração etc.)."@pt ;
+    .
+
+    :PublicTransportAccess
+        a skos:Concept ;
+        skos:broader :PhysicalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Public transport access"@en, "Accès en transports en commun"@fr, "Acceso en transporte público"@es, "Acesso por transporte público"@pt ;
+        skos:definition "Any information on venue access via public transport lines."@en, "Toute information sur l'accès au lieu par les lignes de transports en commun."@fr, "Cualquier información sobre el acceso al lugar mediante líneas de transporte público."@es, "Qualquer informação sobre o acesso ao local por linhas de transporte público."@pt ;
+    .
+
+    :ParkingAvailability
+        a skos:Concept ;
+        skos:broader :PhysicalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Parking availability"@en, "Stationnement disponible"@fr, "Disponibilidad de aparcamiento"@es, "Disponibilidade de estacionamento"@pt ;
+        skos:definition "Any information on parking availability and accessibility at the venue."@en, "Toute information sur la disponibilité et l'accessibilité du stationnement sur le lieu."@fr, "Cualquier información sobre la disponibilidad y la accesibilidad del aparcamiento en el lugar."@es, "Qualquer informação sobre a disponibilidade e a acessibilidade do estacionamento no local."@pt ;
+    .
+
+    :ServiceAnimals
+        a skos:Concept ;
+        skos:broader :PhysicalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Service animals"@en, "Animaux d'assistance"@fr, "Animales de asistencia"@es, "Animais de serviço"@pt ;
+        skos:definition "Accessibility information regarding usage of service animals in and around the venue."@en, "Information d'accessibilité concernant la présence d'animaux d'assistance dans le lieu et à ses abords."@fr, "Información de accesibilidad sobre el uso de animales de asistencia dentro del lugar y en sus alrededores."@es, "Informação de acessibilidade sobre o uso de animais de serviço no local e em seus arredores."@pt ;
+    .
+
+    :VisualImpairment
+        a skos:Concept ;
+        skos:broader :PhysicalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Visual impairment"@en, "Déficience visuelle"@fr, "Discapacidad visual"@es, "Deficiência visual"@pt ;
+        skos:definition "Any information on activities wherein visual impairments may be affected or accommodated."@en, "Toute information sur les activités dans lesquelles une déficience visuelle peut constituer une gêne ou faire l'objet d'aménagements."@fr, "Cualquier información sobre actividades en las que una discapacidad visual puede suponer una dificultad o contar con adaptaciones."@es, "Qualquer informação sobre atividades nas quais uma deficiência visual pode representar uma dificuldade ou contar com adaptações."@pt ;
+    .
+
+    :CareProfessionals
+        a skos:Concept ;
+        skos:broader :PhysicalAccessibility ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Care professionals"@en, "Aidants professionnels"@fr, "Cuidadores profesionales"@es, "Cuidadores profissionais"@pt ;
+        skos:definition "Any accommodations available for volunteers assisted by care professionals."@en, "Tout aménagement disponible pour les bénévoles accompagnés par des aidants professionnels."@fr, "Cualquier adaptación disponible para voluntarios asistidos por cuidadores profesionales."@es, "Qualquer adaptação disponível para voluntários auxiliados por cuidadores profissionais."@pt ;
+    .
+}

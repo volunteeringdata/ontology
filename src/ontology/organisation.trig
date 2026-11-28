@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix foaf:            <http://xmlns.com/foaf/0.1/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Organisation
+        a owl:Class ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Organisation"@en, "Organisation"@fr, "Organización"@es, "Organização"@pt ;
+        rdfs:comment "Any organisation running activities that involve volunteers."@en, "Toute organisation qui mène des activités faisant appel à des bénévoles."@fr, "Cualquier organización que lleva a cabo actividades en las que participan voluntarios."@es, "Qualquer organização que realiza atividades que envolvem voluntários."@pt ;
+    .
+
+
+    ## Properties
+    :organisationActivity
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :activity ;
+        owl:inverseOf :activityOrganisation ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Organisation ;
+        rdfs:range :Activity ;
+        rdfs:label "organisation activity"@en, "activité de l'organisation"@fr, "actividad de la organización"@es, "atividade da organização"@pt ;
+        rdfs:comment "A volunteering activity that an organisation runs."@en, "Une activité bénévole que mène une organisation."@fr, "Una actividad de voluntariado que lleva a cabo una organización."@es, "Uma atividade de voluntariado que uma organização realiza."@pt ;
+    .
+
+    :organisationCause
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :cause ;
+        owl:inverseOf :causeOrganisation ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Organisation ;
+        rdfs:range :Cause ;
+        rdfs:label "organisation cause"@en, "cause de l'organisation"@fr, "causa de la organización"@es, "causa da organização"@pt ;
+        rdfs:comment "A charitable cause that an organisation supports."@en, "Une cause caritative que soutient une organisation."@fr, "Una causa benéfica que apoya una organización."@es, "Uma causa beneficente que uma organização apoia."@pt ;
+    .
+
+    :organisationCharityRegistration
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :charityRegistration ;
+        owl:inverseOf :charityRegistrationOrganisation ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Organisation ;
+        rdfs:range :CharityRegistration ;
+        rdfs:label "organisation charity registration"@en, "enregistrement caritatif de l'organisation"@fr, "registro benéfico de la organización"@es, "registro beneficente da organização"@pt ;
+        rdfs:comment "The registration of an organisation with a charity regulator."@en, "L'enregistrement d'une organisation auprès d'un régulateur des organismes caritatifs."@fr, "El registro de una organización ante un regulador de organizaciones benéficas."@es, "O registro de uma organização junto a um regulador de entidades beneficentes."@pt ;
+    .
+
+    :organisationDescription
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :description ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Organisation ;
+        rdfs:range rdf:langString ;
+        rdfs:label "organisation description"@en, "description de l'organisation"@fr, "descripción de la organización"@es, "descrição da organização"@pt ;
+        rdfs:comment "A text that describes a volunteer-involving organisation."@en, "Un texte qui décrit une organisation qui fait appel à des bénévoles."@fr, "Un texto que describe una organización que cuenta con voluntarios."@es, "Um texto que descreve uma organização que envolve voluntários."@pt ;
+    .
+
+    :organisationImage
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :image ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Organisation ;
+        rdfs:range foaf:Image ;
+        rdfs:label "organisation image"@en, "image de l'organisation"@fr, "imagen de la organización"@es, "imagem da organização"@pt ;
+        rdfs:comment "An image that represents a volunteer-involving organisation, such as its logo."@en, "Une image qui représente une organisation qui fait appel à des bénévoles, comme son logo."@fr, "Una imagen que representa una organización que cuenta con voluntarios, como su logotipo."@es, "Uma imagem que representa uma organização que envolve voluntários, como seu logotipo."@pt ;
+    .
+
+    :organisationName
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :name ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Organisation ;
+        rdfs:range xsd:string ;
+        rdfs:label "organisation name"@en, "nom de l'organisation"@fr, "nombre de la organización"@es, "nome da organização"@pt ;
+        rdfs:comment "The name of a volunteer-involving organisation."@en, "Le nom d'une organisation qui fait appel à des bénévoles."@fr, "El nombre de una organización que cuenta con voluntarios."@es, "O nome de uma organização que envolve voluntários."@pt ;
+    .
+
+    :organisationWebsite
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :website ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Organisation ;
+        rdfs:range foaf:Document ;
+        rdfs:label "organisation website"@en, "site web de l'organisation"@fr, "sitio web de la organización"@es, "site da organização"@pt ;
+        rdfs:comment "The website of a volunteer-involving organisation."@en, "Le site web d'une organisation qui fait appel à des bénévoles."@fr, "El sitio web de una organización que cuenta con voluntarios."@es, "O site de uma organização que envolve voluntários."@pt ;
+    .
+}

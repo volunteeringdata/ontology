@@ -1,0 +1,406 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos:            <http://www.w3.org/2004/02/skos/core#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Requirement
+        a skos:Concept, owl:Class ;
+        rdfs:subClassOf skos:Concept ;
+        skos:topConceptOf :Taxonomy ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:prefLabel "Requirement"@en, "Exigence"@fr, "Requisito"@es, "Requisito"@pt ;
+        skos:definition "Any requirement related to volunteering activities."@en, "Toute exigence liée aux activités de bénévolat."@fr, "Cualquier requisito relacionado con las actividades de voluntariado."@es, "Qualquer requisito relacionado às atividades de voluntariado."@pt ;
+    .
+
+
+    ## Concepts
+    ### Assets & Equipment Category
+    :AssetsEquipment
+        a skos:Concept ;
+        skos:broader :Requirement ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Assets and equipment"@en, "Moyens et équipement"@fr, "Recursos y equipamiento"@es, "Recursos e equipamentos"@pt ;
+        skos:definition "Physical items, equipment, vehicles, and assets needed for volunteering activities."@en, "Objets physiques, équipements, véhicules et autres moyens nécessaires aux activités de bénévolat."@fr, "Objetos físicos, equipos, vehículos y otros recursos necesarios para las actividades de voluntariado."@es, "Itens físicos, equipamentos, veículos e outros recursos necessários para as atividades de voluntariado."@pt ;
+    .
+
+    :PersonalEquipment
+        a skos:Concept ;
+        skos:broader :AssetsEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Personal equipment"@en, "Équipement personnel"@fr, "Equipo personal"@es, "Equipamento pessoal"@pt ;
+        skos:definition "Personal protective equipment and personal items for volunteering."@en, "Équipements de protection individuelle et effets personnels pour le bénévolat."@fr, "Equipos de protección individual y objetos personales para el voluntariado."@es, "Equipamentos de proteção individual e itens pessoais para o voluntariado."@pt ;
+    .
+
+    :SturdyFootwear
+        a skos:Concept ;
+        skos:broader :PersonalEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Sturdy footwear"@en, "Chaussures solides"@fr, "Calzado resistente"@es, "Calçado resistente"@pt ;
+        skos:definition "Robust, supportive shoes such as boots, suitable for uneven or wet ground."@en, "Chaussures robustes et bien maintenues, comme des bottes ou des chaussures de randonnée, adaptées aux terrains accidentés ou humides."@fr, "Calzado robusto y firme, como botas, adecuado para terrenos irregulares o mojados."@es, "Calçados robustos e firmes, como botas, adequados para terrenos irregulares ou molhados."@pt ;
+    .
+
+    :WaterproofsWarmLayers
+        a skos:Concept ;
+        skos:broader :PersonalEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Waterproofs and warm layers"@en, "Vêtements imperméables et chauds"@fr, "Ropa impermeable y de abrigo"@es, "Roupas impermeáveis e agasalhos"@pt ;
+        skos:definition "Waterproof outerwear and warm clothing layers for working in cold or wet weather."@en, "Vêtements de pluie et couches chaudes pour travailler par temps froid ou humide."@fr, "Prendas impermeables y capas de abrigo para trabajar con frío o lluvia."@es, "Roupas impermeáveis e camadas de agasalho para trabalhar no frio ou na chuva."@pt ;
+    .
+
+    :Gloves
+        a skos:Concept ;
+        skos:broader :PersonalEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Gloves"@en, "Gants"@fr, "Guantes"@es, "Luvas"@pt ;
+        skos:definition "Gloves that protect the hands, such as work gloves or waterproof gloves."@en, "Gants qui protègent les mains, comme des gants de travail ou des gants imperméables."@fr, "Guantes que protegen las manos, como guantes de trabajo o guantes impermeables."@es, "Luvas que protegem as mãos, como luvas de trabalho ou luvas impermeáveis."@pt ;
+    .
+
+    :HighVisibilityVest
+        a skos:Concept ;
+        skos:broader :PersonalEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "High-visibility vest"@en, "Gilet haute visibilité"@fr, "Chaleco de alta visibilidad"@es, "Colete refletivo"@pt ;
+        skos:definition "A brightly coloured, reflective vest that makes the wearer easy to see, especially near traffic or in low light."@en, "Gilet de couleur vive et réfléchissant qui rend la personne bien visible, notamment près de la circulation ou par faible luminosité."@fr, "Chaleco reflectante de colores vivos que hace bien visible a quien lo lleva, sobre todo cerca del tráfico o con poca luz."@es, "Colete de cor viva e refletivo que deixa quem o usa bem visível, sobretudo perto do trânsito ou com pouca luz."@pt ;
+    .
+
+    :HeadtorchFlashlight
+        a skos:Concept ;
+        skos:broader :PersonalEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Headtorch or flashlight"@en, "Lampe frontale ou lampe torche"@fr, "Linterna frontal o de mano"@es, "Lanterna de cabeça ou de mão"@pt ;
+        skos:definition "A portable light, worn on the head or held in the hand, for working in the dark."@en, "Éclairage portatif, porté sur la tête ou tenu à la main, pour travailler dans l'obscurité."@fr, "Luz portátil, en la cabeza o en la mano, para trabajar a oscuras."@es, "Luz portátil, presa à cabeça ou segurada na mão, para trabalhar no escuro."@pt ;
+    .
+
+    :PhonePowerBank
+        a skos:Concept ;
+        skos:broader :PersonalEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Phone and power bank"@en, "Téléphone et batterie externe"@fr, "Teléfono móvil y batería externa"@es, "Celular e carregador portátil"@pt ;
+        skos:definition "A mobile phone with a portable battery pack to keep it charged while volunteering."@en, "Téléphone portable accompagné d'une batterie externe pour le garder chargé pendant le bénévolat."@fr, "Teléfono móvil con una batería externa para mantenerlo cargado durante el voluntariado."@es, "Celular acompanhado de um carregador portátil para mantê-lo com bateria durante o voluntariado."@pt ;
+    .
+
+    :FirstAidKit
+        a skos:Concept ;
+        skos:broader :PersonalEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Small personal first aid kit"@en, "Petite trousse de premiers secours personnelle"@fr, "Pequeño botiquín personal"@es, "Pequeno kit de primeiros socorros pessoal"@pt ;
+        skos:definition "A compact kit of basic medical supplies for treating minor injuries."@en, "Trousse compacte de fournitures médicales de base pour soigner les blessures légères."@fr, "Estuche compacto con material sanitario básico para tratar lesiones leves."@es, "Kit compacto com materiais médicos básicos para tratar ferimentos leves."@pt ;
+    .
+
+    :WaterBottle
+        a skos:Concept ;
+        skos:broader :PersonalEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Water bottle"@en, "Gourde"@fr, "Botella de agua"@es, "Garrafa de água"@pt ;
+        skos:definition "A reusable bottle for carrying drinking water to stay hydrated."@en, "Bouteille réutilisable pour emporter de l'eau potable et rester hydraté."@fr, "Botella reutilizable para llevar agua potable y mantenerse hidratado."@es, "Garrafa reutilizável para levar água potável e se manter hidratado."@pt ;
+    .
+
+    :TransportMobilityAssets
+        a skos:Concept ;
+        skos:broader :AssetsEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Transport and mobility assets"@en, "Moyens de transport et de mobilité"@fr, "Medios de transporte y movilidad"@es, "Meios de transporte e mobilidade"@pt ;
+        skos:definition "Vehicles and transportation capabilities for volunteering."@en, "Véhicules et capacités de transport pour le bénévolat."@fr, "Vehículos y capacidad de transporte para el voluntariado."@es, "Veículos e capacidade de transporte para o voluntariado."@pt ;
+    .
+
+    :FourByFourVehicle
+        a skos:Concept ;
+        skos:broader :TransportMobilityAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "4x4 vehicle"@en, "Véhicule 4x4"@fr, "Vehículo 4x4"@es, "Veículo 4x4"@pt ;
+        skos:definition "A four-wheel-drive vehicle, personal or organisational, able to travel on rough or flooded ground."@en, "Véhicule à quatre roues motrices, personnel ou appartenant à l'organisation, capable de circuler sur un terrain difficile ou inondé."@fr, "Vehículo con tracción a las cuatro ruedas, particular o de la organización, capaz de circular por terrenos difíciles o inundados."@es, "Veículo com tração nas quatro rodas, pessoal ou da organização, capaz de circular em terrenos acidentados ou alagados."@pt ;
+    .
+
+    :SUVOffRoad
+        a skos:Concept ;
+        skos:broader :TransportMobilityAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "SUV or off-road capable vehicle"@en, "SUV ou véhicule tout-terrain"@fr, "SUV o vehículo todoterreno"@es, "SUV ou veículo off-road"@pt ;
+        skos:definition "A sport utility vehicle or other vehicle able to drive off paved roads."@en, "SUV ou autre véhicule capable de rouler hors des routes goudronnées."@fr, "Vehículo utilitario deportivo u otro vehículo capaz de circular fuera de carreteras asfaltadas."@es, "Utilitário esportivo ou outro veículo capaz de rodar fora de estradas asfaltadas."@pt ;
+    .
+
+    :VehicleTowCapability
+        a skos:Concept ;
+        skos:broader :TransportMobilityAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Vehicle with tow capability"@en, "Véhicule pouvant tracter une remorque"@fr, "Vehículo con capacidad de remolque"@es, "Veículo com engate para reboque"@pt ;
+        skos:definition "A vehicle fitted to tow a trailer, boat or other equipment."@en, "Véhicule équipé pour tracter une remorque, un bateau ou un autre équipement."@fr, "Vehículo equipado para remolcar un remolque, una embarcación u otro equipo."@es, "Veículo equipado para rebocar um reboque, um barco ou outro equipamento."@pt ;
+    .
+
+    :VanOrPeopleCarrier
+        a skos:Concept ;
+        skos:broader :TransportMobilityAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Access to a van or people-carrier"@en, "Accès à une camionnette ou un monospace"@fr, "Acceso a una furgoneta o un monovolumen"@es, "Acesso a uma van ou minivan"@pt ;
+        skos:definition "Use of a van or large passenger vehicle for moving people or goods."@en, "Possibilité d'utiliser une camionnette ou un grand véhicule de transport de personnes pour déplacer des personnes ou des marchandises."@fr, "Posibilidad de usar una furgoneta o un vehículo grande de pasajeros para trasladar personas o mercancías."@es, "Possibilidade de usar uma van ou um veículo grande de passageiros para transportar pessoas ou mercadorias."@pt ;
+    .
+
+    :TransportEquipmentSupplies
+        a skos:Concept ;
+        skos:broader :TransportMobilityAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Ability to transport equipment or supplies"@en, "Capacité à transporter du matériel ou des fournitures"@fr, "Capacidad para transportar equipos o suministros"@es, "Capacidade de transportar equipamentos ou suprimentos"@pt ;
+        skos:definition "The means to move equipment or supplies to where they are needed."@en, "Moyens de déplacer du matériel ou des fournitures là où ils sont nécessaires."@fr, "Medios para llevar equipos o suministros allí donde se necesitan."@es, "Meios para levar equipamentos ou suprimentos aonde são necessários."@pt ;
+    .
+
+    :BicyclesCargoBikes
+        a skos:Concept ;
+        skos:broader :TransportMobilityAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Access to bicycles or cargo bikes"@en, "Accès à des vélos ou des vélos cargo"@fr, "Acceso a bicicletas o bicicletas de carga"@es, "Acesso a bicicletas ou bicicletas de carga"@pt ;
+        skos:definition "Use of bicycles or cargo bikes for getting around or carrying goods."@en, "Possibilité d'utiliser des vélos ou des vélos cargo pour se déplacer ou transporter des marchandises."@fr, "Posibilidad de usar bicicletas o bicicletas de carga para desplazarse o transportar mercancías."@es, "Possibilidade de usar bicicletas ou bicicletas de carga para se deslocar ou transportar mercadorias."@pt ;
+    .
+
+    :Boat
+        a skos:Concept ;
+        skos:broader :TransportMobilityAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Boat"@en, "Bateau"@fr, "Embarcación"@es, "Barco"@pt ;
+        skos:definition "A vessel for travelling on water, such as for water rescue or reaching isolated places."@en, "Embarcation permettant de se déplacer sur l'eau, par exemple pour le sauvetage aquatique ou pour atteindre des lieux isolés."@fr, "Embarcación para desplazarse por el agua, por ejemplo para rescates acuáticos o para llegar a lugares aislados."@es, "Embarcação para se deslocar na água, por exemplo em resgates aquáticos ou para chegar a locais isolados."@pt ;
+    .
+
+    :Hovercraft
+        a skos:Concept ;
+        skos:broader :TransportMobilityAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Hovercraft"@en, "Aéroglisseur"@fr, "Aerodeslizador"@es, "Hovercraft"@pt ;
+        skos:definition "A craft that travels on a cushion of air over water, mud or ice."@en, "Engin qui se déplace sur un coussin d'air au-dessus de l'eau, de la boue ou de la glace."@fr, "Vehículo que se desplaza sobre un colchón de aire por encima del agua, el barro o el hielo."@es, "Veículo que se desloca sobre um colchão de ar por cima da água, da lama ou do gelo."@pt ;
+    .
+
+    :SpecialistUsefulAssets
+        a skos:Concept ;
+        skos:broader :AssetsEquipment ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Specialist or useful assets"@en, "Moyens spécialisés ou utiles"@fr, "Recursos especializados o útiles"@es, "Recursos especializados ou úteis"@pt ;
+        skos:definition "Specialized tools and equipment for specific volunteering activities."@en, "Outils et équipements spécialisés pour des activités de bénévolat particulières."@fr, "Herramientas y equipos especializados para actividades de voluntariado concretas."@es, "Ferramentas e equipamentos especializados para atividades de voluntariado específicas."@pt ;
+    .
+
+    :WalkieTalkiesRadios
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Walkie-talkies or radios"@en, "Talkies-walkies ou radios"@fr, "Walkie-talkies o radios"@es, "Rádios comunicadores"@pt ;
+        skos:definition "Two-way radios for keeping in touch where mobile coverage is poor."@en, "Émetteurs-récepteurs radio pour rester en contact là où la couverture mobile est faible."@fr, "Radios bidireccionales para mantenerse en contacto donde hay poca cobertura móvil."@es, "Rádios bidirecionais para manter contato onde o sinal de celular é fraco."@pt ;
+    .
+
+    :PortableGenerator
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Portable generator or power station"@en, "Groupe électrogène ou station d'énergie portable"@fr, "Generador o estación de energía portátil"@es, "Gerador ou estação de energia portátil"@pt ;
+        skos:definition "A movable source of electricity for use where mains power is unavailable."@en, "Source d'électricité transportable, utilisable là où le réseau électrique n'est pas disponible."@fr, "Fuente de electricidad transportable para usar donde no hay suministro eléctrico."@es, "Fonte de eletricidade transportável para usar onde não há energia da rede elétrica."@pt ;
+    .
+
+    :WaterPump
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Water pump"@en, "Pompe à eau"@fr, "Bomba de agua"@es, "Bomba d'água"@pt ;
+        skos:definition "A pump for removing water, such as to help with localised flooding."@en, "Pompe servant à évacuer l'eau, par exemple lors d'inondations localisées."@fr, "Bomba para achicar agua, por ejemplo para ayudar en inundaciones localizadas."@es, "Bomba para retirar água, por exemplo para ajudar em alagamentos localizados."@pt ;
+    .
+
+    :Tools
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Tools"@en, "Outils"@fr, "Herramientas"@es, "Ferramentas"@pt ;
+        skos:definition "Hand and power tools such as a shovel, rake, chainsaw or basic toolkit."@en, "Outils manuels et électriques, comme une pelle, un râteau, une tronçonneuse ou une trousse à outils de base."@fr, "Herramientas manuales y eléctricas, como una pala, un rastrillo, una motosierra o una caja de herramientas básica."@es, "Ferramentas manuais e elétricas, como pá, ancinho, motosserra ou um kit básico de ferramentas."@pt ;
+    .
+
+    :PortableShelterGazebo
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Portable shelter or gazebo"@en, "Abri portable ou tonnelle"@fr, "Refugio portátil o carpa"@es, "Abrigo portátil ou tenda"@pt ;
+        skos:definition "A temporary structure that gives cover from rain or sun outdoors."@en, "Structure temporaire qui protège de la pluie ou du soleil en extérieur."@fr, "Estructura temporal que protege de la lluvia o del sol al aire libre."@es, "Estrutura temporária que protege da chuva ou do sol ao ar livre."@pt ;
+    .
+
+    :ThermalBlankets
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Thermal blankets"@en, "Couvertures de survie"@fr, "Mantas térmicas"@es, "Mantas térmicas"@pt ;
+        skos:definition "Lightweight blankets that help people keep warm and prevent hypothermia."@en, "Couvertures légères qui aident à garder la chaleur corporelle et à prévenir l'hypothermie."@fr, "Mantas ligeras que ayudan a conservar el calor corporal y a prevenir la hipotermia."@es, "Mantas leves que ajudam a manter o calor do corpo e a prevenir a hipotermia."@pt ;
+    .
+
+    :PPE
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "PPE such as masks, goggles, or waterproof gloves"@en, "EPI tels que masques, lunettes de protection ou gants imperméables"@fr, "EPI como mascarillas, gafas de protección o guantes impermeables"@es, "EPI como máscaras, óculos de proteção ou luvas impermeáveis"@pt ;
+        skos:definition "Personal protective equipment that guards against specific hazards, such as masks, goggles or waterproof gloves."@en, "Équipements de protection individuelle contre des risques particuliers, comme des masques, des lunettes de protection ou des gants imperméables."@fr, "Equipos de protección individual frente a riesgos concretos, como mascarillas, gafas de protección o guantes impermeables."@es, "Equipamentos de proteção individual contra riscos específicos, como máscaras, óculos de proteção ou luvas impermeáveis."@pt ;
+    .
+
+    :MapsWaterproofMapCases
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Maps and waterproof map cases"@en, "Cartes et porte-cartes étanches"@fr, "Mapas y fundas impermeables para mapas"@es, "Mapas e porta-mapas impermeáveis"@pt ;
+        skos:definition "Paper maps for navigation, with cases that keep them dry."@en, "Cartes papier pour s'orienter, avec des étuis qui les protègent de l'humidité."@fr, "Mapas en papel para orientarse, con fundas que los mantienen secos."@es, "Mapas em papel para orientação, com estojos que os mantêm secos."@pt ;
+    .
+
+    :LifeJacket
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Life jacket"@en, "Gilet de sauvetage"@fr, "Chaleco salvavidas"@es, "Colete salva-vidas"@pt ;
+        skos:definition "A buoyancy aid that keeps the wearer afloat, for trained flood volunteers working in or near water."@en, "Équipement de flottaison qui maintient la personne à la surface, destiné aux bénévoles formés aux inondations qui interviennent dans l'eau ou à proximité."@fr, "Prenda de flotación que mantiene a flote a quien la lleva, para voluntarios formados en inundaciones que trabajan en el agua o cerca de ella."@es, "Equipamento de flutuação que mantém quem o usa na superfície, para voluntários treinados em enchentes que atuam dentro ou perto da água."@pt ;
+    .
+
+    :Venue
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Venue"@en, "Lieu d'accueil"@fr, "Local"@es, "Espaço"@pt ;
+        skos:definition "A building or space where volunteering activities can take place."@en, "Bâtiment ou espace où peuvent se dérouler des activités de bénévolat."@fr, "Edificio o espacio donde pueden llevarse a cabo actividades de voluntariado."@es, "Prédio ou espaço onde podem ser realizadas atividades de voluntariado."@pt ;
+    .
+
+    :Kitchen
+        a skos:Concept ;
+        skos:broader :SpecialistUsefulAssets ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Kitchen"@en, "Cuisine"@fr, "Cocina"@es, "Cozinha"@pt ;
+        skos:definition "A space equipped for preparing and cooking food."@en, "Espace équipé pour préparer et cuisiner des repas."@fr, "Espacio equipado para preparar y cocinar alimentos."@es, "Espaço equipado para preparar e cozinhar alimentos."@pt ;
+    .
+
+    ### Community & Environment Knowledge Category
+    :CommunityEnvironmentKnowledge
+        a skos:Concept ;
+        skos:broader :Requirement ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Community and environment knowledge"@en, "Connaissance de la communauté et de l'environnement"@fr, "Conocimiento de la comunidad y del entorno"@es, "Conhecimento da comunidade e do entorno"@pt ;
+        skos:definition "Knowledge and awareness of local community, environment, and support systems."@en, "Connaissance de la communauté locale, de son environnement et des dispositifs de soutien."@fr, "Conocimiento de la comunidad local, de su entorno y de los sistemas de apoyo."@es, "Conhecimento da comunidade local, do seu entorno e das redes de apoio."@pt ;
+    .
+
+    :LocalRoadsFacilitiesKnowledge
+        a skos:Concept ;
+        skos:broader :CommunityEnvironmentKnowledge ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Knowledge of local roads, facilities, and resources"@en, "Connaissance des routes, équipements et ressources locales"@fr, "Conocimiento de las carreteras, instalaciones y recursos locales"@es, "Conhecimento das estradas, instalações e recursos locais"@pt ;
+        skos:definition "Familiarity with the local area's routes, amenities and resources."@en, "Bonne connaissance des itinéraires, des équipements et des ressources du secteur."@fr, "Familiaridad con las rutas, los servicios y los recursos de la zona."@es, "Familiaridade com os caminhos, os serviços e os recursos da região."@pt ;
+    .
+
+    :DiverseNeedsAwareness
+        a skos:Concept ;
+        skos:broader :CommunityEnvironmentKnowledge ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Understanding diverse needs within the community"@en, "Compréhension de la diversité des besoins au sein de la communauté"@fr, "Comprensión de las distintas necesidades de la comunidad"@es, "Compreensão das diversas necessidades da comunidade"@pt ;
+        skos:definition "Awareness of the different needs of people in the community, such as those related to age, disability, culture or language."@en, "Conscience des besoins différents des membres de la communauté, liés par exemple à l'âge, au handicap, à la culture ou à la langue."@fr, "Conciencia de las diferentes necesidades de las personas de la comunidad, por ejemplo por edad, discapacidad, cultura o idioma."@es, "Consciência das diferentes necessidades das pessoas da comunidade, por exemplo relacionadas à idade, à deficiência, à cultura ou ao idioma."@pt ;
+    .
+
+    :LocalSupportServicesAwareness
+        a skos:Concept ;
+        skos:broader :CommunityEnvironmentKnowledge ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Awareness of local support services"@en, "Connaissance des services d'aide locaux"@fr, "Conocimiento de los servicios de apoyo locales"@es, "Conhecimento dos serviços de apoio locais"@pt ;
+        skos:definition "Knowing which local services can help people, and how to refer them."@en, "Savoir quels services locaux peuvent aider les personnes et comment les y orienter."@fr, "Saber qué servicios locales pueden ayudar a las personas y cómo derivarlas a ellos."@es, "Saber quais serviços locais podem ajudar as pessoas e como encaminhá-las a eles."@pt ;
+    .
+
+    ### Legal Category
+    :Legal
+        a skos:Concept ;
+        skos:broader :Requirement ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Legal"@en, "Juridique"@fr, "Legal"@es, "Jurídico"@pt ;
+        skos:definition "Legal requirements and compliance checks for volunteering."@en, "Obligations légales et vérifications de conformité pour le bénévolat."@fr, "Requisitos legales y comprobaciones de cumplimiento para el voluntariado."@es, "Requisitos legais e verificações de conformidade para o voluntariado."@pt ;
+    .
+
+    :IDCheck
+        a skos:Concept ;
+        skos:broader :Legal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "ID check"@en, "Vérification d'identité"@fr, "Verificación de identidad"@es, "Verificação de identidade"@pt ;
+        skos:definition "Verification of a volunteer's identity using official documents."@en, "Vérification de l'identité d'un bénévole à l'aide de documents officiels."@fr, "Comprobación de la identidad de un voluntario mediante documentos oficiales."@es, "Verificação da identidade de um voluntário por meio de documentos oficiais."@pt ;
+    .
+
+    :DBSCheck
+        a skos:Concept ;
+        skos:broader :Legal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "DBS check"@en, "Vérification DBS (casier judiciaire)"@fr, "Verificación DBS (antecedentes penales)"@es, "Verificação DBS (antecedentes criminais)"@pt ;
+        skos:definition "A criminal record check by the Disclosure and Barring Service, required for some roles in England and Wales."@en, "Vérification du casier judiciaire par le Disclosure and Barring Service (DBS), exigée pour certaines missions en Angleterre et au pays de Galles."@fr, "Comprobación de antecedentes penales realizada por el Disclosure and Barring Service (DBS), exigida para algunas funciones en Inglaterra y Gales."@es, "Verificação de antecedentes criminais feita pelo Disclosure and Barring Service (DBS), exigida para algumas funções na Inglaterra e no País de Gales."@pt ;
+    .
+
+    ### Physical & Practical Readiness Category
+    :PhysicalPracticalReadiness
+        a skos:Concept ;
+        skos:broader :Requirement ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Physical and practical readiness"@en, "Aptitude physique et préparation pratique"@fr, "Preparación física y práctica"@es, "Preparo físico e prático"@pt ;
+        skos:definition "Physical capability and practical preparation requirements for volunteering."@en, "Exigences de capacité physique et de préparation pratique pour le bénévolat."@fr, "Requisitos de capacidad física y de preparación práctica para el voluntariado."@es, "Requisitos de capacidade física e de preparo prático para o voluntariado."@pt ;
+    .
+
+    :PhysicalStamina
+        a skos:Concept ;
+        skos:broader :PhysicalPracticalReadiness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Physical stamina for standing, walking and carrying"@en, "Endurance physique pour rester debout, marcher et porter des charges"@fr, "Resistencia física para estar de pie, caminar y cargar peso"@es, "Resistência física para ficar em pé, caminhar e carregar peso"@pt ;
+        skos:definition "The endurance to stand, walk and carry loads for extended periods."@en, "Endurance permettant de rester debout, de marcher et de porter des charges pendant de longues périodes."@fr, "Resistencia para estar de pie, caminar y cargar peso durante periodos prolongados."@es, "Resistência para ficar em pé, caminhar e carregar peso por períodos prolongados."@pt ;
+    .
+
+    :OutdoorWorkAbility
+        a skos:Concept ;
+        skos:broader :PhysicalPracticalReadiness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Ability to work outdoors in varied conditions"@en, "Capacité à travailler en extérieur par tous les temps"@fr, "Capacidad para trabajar al aire libre en condiciones variadas"@es, "Capacidade de trabalhar ao ar livre em condições variadas"@pt ;
+        skos:definition "Being able to work outside in different weather and on varied terrain."@en, "Capacité à travailler dehors quelle que soit la météo et sur des terrains variés."@fr, "Capacidad para trabajar al aire libre con distintos tipos de tiempo y en terrenos variados."@es, "Capacidade de trabalhar ao ar livre sob diferentes condições climáticas e em terrenos variados."@pt ;
+    .
+
+    :PersonalPreparedness
+        a skos:Concept ;
+        skos:broader :PhysicalPracticalReadiness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Personal preparedness"@en, "Préparation personnelle"@fr, "Preparación personal"@es, "Preparação pessoal"@pt ;
+        skos:definition "Bringing what one needs for oneself, such as water, snacks and any medication."@en, "Le fait d'apporter ce dont on a besoin pour soi-même, comme de l'eau, des en-cas et ses médicaments."@fr, "Llevar lo que uno necesita para sí mismo, como agua, algo de comer y la medicación necesaria."@es, "Levar o que for preciso para si, como água, lanches e eventuais medicamentos."@pt ;
+    .
+}

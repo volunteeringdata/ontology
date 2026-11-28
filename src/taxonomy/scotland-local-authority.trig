@@ -1,0 +1,374 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos:            <http://www.w3.org/2004/02/skos/core#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Concepts
+    :ScotlandLocalAuthority
+        a skos:Concept ;
+        skos:topConceptOf :Taxonomy ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:prefLabel "Scotland local authority"@en, "Autorité locale d'Écosse"@fr, "Autoridad local de Escocia"@es, "Autoridade local da Escócia"@pt ;
+        skos:definition "The 32 local authorities of Scotland."@en, "Les 32 autorités locales d'Écosse."@fr, "Las 32 autoridades locales de Escocia."@es, "As 32 autoridades locais da Escócia."@pt ;
+        rdfs:seeAlso <https://www.mygov.scot/organisations#scottish-local-authority> ;
+    .
+
+    :Aberdeen
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Aberdeen"@en, "Aberdeen"@fr, "Aberdeen"@es, "Aberdeen"@pt ;
+        skos:definition "The council area of Aberdeen, in Scotland."@en, "Le secteur administratif d'Aberdeen, en Écosse."@fr, "El área de concejo de Aberdeen, en Escocia."@es, "A área de conselho de Aberdeen, na Escócia."@pt ;
+        :name "Aberdeen" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Aberdeen> ;
+    .
+
+    :Aberdeenshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Aberdeenshire"@en, "Aberdeenshire"@fr, "Aberdeenshire"@es, "Aberdeenshire"@pt ;
+        skos:definition "The council area of Aberdeenshire, in Scotland."@en, "Le secteur administratif d'Aberdeenshire, en Écosse."@fr, "El área de concejo de Aberdeenshire, en Escocia."@es, "A área de conselho de Aberdeenshire, na Escócia."@pt ;
+        :name "Aberdeenshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Aberdeenshire> ;
+    .
+
+    :Angus
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Angus"@en, "Angus"@fr, "Angus"@es, "Angus"@pt ;
+        skos:definition "The council area of Angus, in Scotland."@en, "Le secteur administratif d'Angus, en Écosse."@fr, "El área de concejo de Angus, en Escocia."@es, "A área de conselho de Angus, na Escócia."@pt ;
+        :name "Angus" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Angus> ;
+    .
+
+    :ArgyllAndBute
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Argyll & Bute"@en, "Argyll-et-Bute"@fr, "Argyll y Bute"@es, "Argyll e Bute"@pt ;
+        skos:definition "The council area of Argyll & Bute, in Scotland."@en, "Le secteur administratif d'Argyll-et-Bute, en Écosse."@fr, "El área de concejo de Argyll y Bute, en Escocia."@es, "A área de conselho de Argyll e Bute, na Escócia."@pt ;
+        :name "Argyll & Bute" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/ArgyllBute> ;
+    .
+
+    :Clackmannanshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Clackmannanshire"@en, "Clackmannanshire"@fr, "Clackmannanshire"@es, "Clackmannanshire"@pt ;
+        skos:definition "The council area of Clackmannanshire, in Scotland."@en, "Le secteur administratif de Clackmannanshire, en Écosse."@fr, "El área de concejo de Clackmannanshire, en Escocia."@es, "A área de conselho de Clackmannanshire, na Escócia."@pt ;
+        :name "Clackmannanshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Clackmannanshire> ;
+    .
+
+    :DumfriesAndGalloway
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Dumfries & Galloway"@en, "Dumfries-et-Galloway"@fr, "Dumfries y Galloway"@es, "Dumfries e Galloway"@pt ;
+        skos:definition "The council area of Dumfries & Galloway, in Scotland."@en, "Le secteur administratif de Dumfries-et-Galloway, en Écosse."@fr, "El área de concejo de Dumfries y Galloway, en Escocia."@es, "A área de conselho de Dumfries e Galloway, na Escócia."@pt ;
+        :name "Dumfries & Galloway" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/DumfriesGalloway> ;
+    .
+
+    :Dundee
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Dundee"@en, "Dundee"@fr, "Dundee"@es, "Dundee"@pt ;
+        skos:definition "The council area of Dundee, in Scotland."@en, "Le secteur administratif de Dundee, en Écosse."@fr, "El área de concejo de Dundee, en Escocia."@es, "A área de conselho de Dundee, na Escócia."@pt ;
+        :name "Dundee" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Dundee> ;
+    .
+
+    :EastAyrshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "East Ayrshire"@en, "East Ayrshire"@fr, "East Ayrshire"@es, "East Ayrshire"@pt ;
+        skos:definition "The council area of East Ayrshire, in Scotland."@en, "Le secteur administratif d'East Ayrshire, en Écosse."@fr, "El área de concejo de East Ayrshire, en Escocia."@es, "A área de conselho de East Ayrshire, na Escócia."@pt ;
+        :name "East Ayrshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/EastAyrshire> ;
+    .
+
+    :EastDunbartonshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "East Dunbartonshire"@en, "East Dunbartonshire"@fr, "East Dunbartonshire"@es, "East Dunbartonshire"@pt ;
+        skos:definition "The council area of East Dunbartonshire, in Scotland."@en, "Le secteur administratif d'East Dunbartonshire, en Écosse."@fr, "El área de concejo de East Dunbartonshire, en Escocia."@es, "A área de conselho de East Dunbartonshire, na Escócia."@pt ;
+        :name "East Dunbartonshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/EastDunbartonshire> ;
+    .
+
+    :EastLothian
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "East Lothian"@en, "East Lothian"@fr, "East Lothian"@es, "East Lothian"@pt ;
+        skos:definition "The council area of East Lothian, in Scotland."@en, "Le secteur administratif d'East Lothian, en Écosse."@fr, "El área de concejo de East Lothian, en Escocia."@es, "A área de conselho de East Lothian, na Escócia."@pt ;
+        :name "East Lothian" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/EastLothian> ;
+    .
+
+    :EastRenfrewshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "East Renfrewshire"@en, "East Renfrewshire"@fr, "East Renfrewshire"@es, "East Renfrewshire"@pt ;
+        skos:definition "The council area of East Renfrewshire, in Scotland."@en, "Le secteur administratif d'East Renfrewshire, en Écosse."@fr, "El área de concejo de East Renfrewshire, en Escocia."@es, "A área de conselho de East Renfrewshire, na Escócia."@pt ;
+        :name "East Renfrewshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/EastRenfrewshire> ;
+    .
+
+    :Edinburgh
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Edinburgh"@en, "Édimbourg"@fr, "Edimburgo"@es, "Edimburgo"@pt ;
+        skos:definition "The council area of Edinburgh, in Scotland."@en, "Le secteur administratif d'Édimbourg, en Écosse."@fr, "El área de concejo de Edimburgo, en Escocia."@es, "A área de conselho de Edimburgo, na Escócia."@pt ;
+        :name "Edinburgh" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Edinburgh> ;
+    .
+
+    :Falkirk
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Falkirk"@en, "Falkirk"@fr, "Falkirk"@es, "Falkirk"@pt ;
+        skos:definition "The council area of Falkirk, in Scotland."@en, "Le secteur administratif de Falkirk, en Écosse."@fr, "El área de concejo de Falkirk, en Escocia."@es, "A área de conselho de Falkirk, na Escócia."@pt ;
+        :name "Falkirk" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Falkirk> ;
+    .
+
+    :Fife
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Fife"@en, "Fife"@fr, "Fife"@es, "Fife"@pt ;
+        skos:definition "The council area of Fife, in Scotland."@en, "Le secteur administratif de Fife, en Écosse."@fr, "El área de concejo de Fife, en Escocia."@es, "A área de conselho de Fife, na Escócia."@pt ;
+        :name "Fife" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Fife> ;
+    .
+
+    :Glasgow
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Glasgow"@en, "Glasgow"@fr, "Glasgow"@es, "Glasgow"@pt ;
+        skos:definition "The council area of Glasgow, in Scotland."@en, "Le secteur administratif de Glasgow, en Écosse."@fr, "El área de concejo de Glasgow, en Escocia."@es, "A área de conselho de Glasgow, na Escócia."@pt ;
+        :name "Glasgow" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Glasgow> ;
+    .
+
+    :Highland
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Highland"@en, "Highland"@fr, "Highland"@es, "Highland"@pt ;
+        skos:definition "The council area of Highland, in Scotland."@en, "Le secteur administratif de Highland, en Écosse."@fr, "El área de concejo de Highland, en Escocia."@es, "A área de conselho de Highland, na Escócia."@pt ;
+        :name "Highland" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Highland> ;
+    .
+
+    :Inverclyde
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Inverclyde"@en, "Inverclyde"@fr, "Inverclyde"@es, "Inverclyde"@pt ;
+        skos:definition "The council area of Inverclyde, in Scotland."@en, "Le secteur administratif d'Inverclyde, en Écosse."@fr, "El área de concejo de Inverclyde, en Escocia."@es, "A área de conselho de Inverclyde, na Escócia."@pt ;
+        :name "Inverclyde" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Inverclyde> ;
+    .
+
+    :Midlothian
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Midlothian"@en, "Midlothian"@fr, "Midlothian"@es, "Midlothian"@pt ;
+        skos:definition "The council area of Midlothian, in Scotland."@en, "Le secteur administratif de Midlothian, en Écosse."@fr, "El área de concejo de Midlothian, en Escocia."@es, "A área de conselho de Midlothian, na Escócia."@pt ;
+        :name "Midlothian" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Midlothian> ;
+    .
+
+    :Moray
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Moray"@en, "Moray"@fr, "Moray"@es, "Moray"@pt ;
+        skos:definition "The council area of Moray, in Scotland."@en, "Le secteur administratif de Moray, en Écosse."@fr, "El área de concejo de Moray, en Escocia."@es, "A área de conselho de Moray, na Escócia."@pt ;
+        :name "Moray" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Moray> ;
+    .
+
+    :NahEileananSiar
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Na h-Eileanan Siar"@en, "Na h-Eileanan Siar"@fr, "Na h-Eileanan Siar"@es, "Na h-Eileanan Siar"@pt ;
+        skos:definition "The council area of Na h-Eileanan Siar, in Scotland."@en, "Le secteur administratif de Na h-Eileanan Siar, en Écosse."@fr, "El área de concejo de Na h-Eileanan Siar, en Escocia."@es, "A área de conselho de Na h-Eileanan Siar, na Escócia."@pt ;
+        :name "Na h-Eileanan Siar" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/NaHEileananSiar> ;
+    .
+
+    :NorthAyrshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "North Ayrshire"@en, "North Ayrshire"@fr, "North Ayrshire"@es, "North Ayrshire"@pt ;
+        skos:definition "The council area of North Ayrshire, in Scotland."@en, "Le secteur administratif de North Ayrshire, en Écosse."@fr, "El área de concejo de North Ayrshire, en Escocia."@es, "A área de conselho de North Ayrshire, na Escócia."@pt ;
+        :name "North Ayrshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/NorthAyrshire> ;
+    .
+
+    :NorthLanarkshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "North Lanarkshire"@en, "North Lanarkshire"@fr, "North Lanarkshire"@es, "North Lanarkshire"@pt ;
+        skos:definition "The council area of North Lanarkshire, in Scotland."@en, "Le secteur administratif de North Lanarkshire, en Écosse."@fr, "El área de concejo de North Lanarkshire, en Escocia."@es, "A área de conselho de North Lanarkshire, na Escócia."@pt ;
+        :name "North Lanarkshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/NorthLanarkshire> ;
+    .
+
+    :Orkney
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Orkney"@en, "Orcades"@fr, "Orcadas"@es, "Órcadas"@pt ;
+        skos:definition "The council area of Orkney, in Scotland."@en, "Le secteur administratif des Orcades, en Écosse."@fr, "El área de concejo de las Orcadas, en Escocia."@es, "A área de conselho das Órcadas, na Escócia."@pt ;
+        :name "Orkney" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Orkney> ;
+    .
+
+    :PerthAndKinross
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Perth & Kinross"@en, "Perth-et-Kinross"@fr, "Perth y Kinross"@es, "Perth e Kinross"@pt ;
+        skos:definition "The council area of Perth & Kinross, in Scotland."@en, "Le secteur administratif de Perth-et-Kinross, en Écosse."@fr, "El área de concejo de Perth y Kinross, en Escocia."@es, "A área de conselho de Perth e Kinross, na Escócia."@pt ;
+        :name "Perth & Kinross" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/PerthKinross> ;
+    .
+
+    :Renfrewshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Renfrewshire"@en, "Renfrewshire"@fr, "Renfrewshire"@es, "Renfrewshire"@pt ;
+        skos:definition "The council area of Renfrewshire, in Scotland."@en, "Le secteur administratif de Renfrewshire, en Écosse."@fr, "El área de concejo de Renfrewshire, en Escocia."@es, "A área de conselho de Renfrewshire, na Escócia."@pt ;
+        :name "Renfrewshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Renfrewshire> ;
+    .
+
+    :ScottishBorders
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Scottish Borders"@en, "Scottish Borders"@fr, "Scottish Borders"@es, "Scottish Borders"@pt ;
+        skos:definition "The council area of the Scottish Borders, in Scotland."@en, "Le secteur administratif des Scottish Borders, en Écosse."@fr, "El área de concejo de los Scottish Borders, en Escocia."@es, "A área de conselho dos Scottish Borders, na Escócia."@pt ;
+        :name "Scottish Borders" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/ScottishBorders> ;
+    .
+
+    :Shetland
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Shetland"@en, "Shetland"@fr, "Shetland"@es, "Shetland"@pt ;
+        skos:definition "The council area of Shetland, in Scotland."@en, "Le secteur administratif des Shetland, en Écosse."@fr, "El área de concejo de las Shetland, en Escocia."@es, "A área de conselho das Shetland, na Escócia."@pt ;
+        :name "Shetland" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Shetland> ;
+    .
+
+    :SouthAyrshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "South Ayrshire"@en, "South Ayrshire"@fr, "South Ayrshire"@es, "South Ayrshire"@pt ;
+        skos:definition "The council area of South Ayrshire, in Scotland."@en, "Le secteur administratif de South Ayrshire, en Écosse."@fr, "El área de concejo de South Ayrshire, en Escocia."@es, "A área de conselho de South Ayrshire, na Escócia."@pt ;
+        :name "South Ayrshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/SouthAyrshire> ;
+    .
+
+    :SouthLanarkshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "South Lanarkshire"@en, "South Lanarkshire"@fr, "South Lanarkshire"@es, "South Lanarkshire"@pt ;
+        skos:definition "The council area of South Lanarkshire, in Scotland."@en, "Le secteur administratif de South Lanarkshire, en Écosse."@fr, "El área de concejo de South Lanarkshire, en Escocia."@es, "A área de conselho de South Lanarkshire, na Escócia."@pt ;
+        :name "South Lanarkshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/SouthLanarkshire> ;
+    .
+
+    :Stirling
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Stirling"@en, "Stirling"@fr, "Stirling"@es, "Stirling"@pt ;
+        skos:definition "The council area of Stirling, in Scotland."@en, "Le secteur administratif de Stirling, en Écosse."@fr, "El área de concejo de Stirling, en Escocia."@es, "A área de conselho de Stirling, na Escócia."@pt ;
+        :name "Stirling" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/Stirling> ;
+    .
+
+    :WestDunbartonshire
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "West Dunbartonshire"@en, "West Dunbartonshire"@fr, "West Dunbartonshire"@es, "West Dunbartonshire"@pt ;
+        skos:definition "The council area of West Dunbartonshire, in Scotland."@en, "Le secteur administratif de West Dunbartonshire, en Écosse."@fr, "El área de concejo de West Dunbartonshire, en Escocia."@es, "A área de conselho de West Dunbartonshire, na Escócia."@pt ;
+        :name "West Dunbartonshire" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/WestDunbartonshire> ;
+    .
+
+    :WestLothian
+        a skos:Concept, :Location ;
+        skos:broader :ScotlandLocalAuthority ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "West Lothian"@en, "West Lothian"@fr, "West Lothian"@es, "West Lothian"@pt ;
+        skos:definition "The council area of West Lothian, in Scotland."@en, "Le secteur administratif de West Lothian, en Écosse."@fr, "El área de concejo de West Lothian, en Escocia."@es, "A área de conselho de West Lothian, na Escócia."@pt ;
+        :name "West Lothian" ;
+        owl:sameAs <https://data.volunteer.scot/Geography/LocalAuthority/WestLothian> ;
+    .
+}

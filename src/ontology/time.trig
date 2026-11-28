@@ -1,0 +1,632 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix time:            <http://www.w3.org/2006/time#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Time
+        a owl:Class ;
+        rdfs:subClassOf time:TemporalEntity ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Time"@en, "Horaire"@fr, "Horario"@es, "Horário"@pt ;
+        rdfs:comment "A time at which volunteering happens, as an OWL-Time temporal entity."@en, "Un moment où se déroule du bénévolat, sous forme d'entité temporelle OWL-Time."@fr, "Un momento en que se realiza voluntariado, como entidad temporal de OWL-Time."@es, "Um momento em que o voluntariado acontece, como entidade temporal do OWL-Time."@pt ;
+    .
+
+    :WeekdayTimePeriod
+        a owl:Class ;
+        rdfs:subClassOf :Time ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Weekday time period"@en, "Créneau hebdomadaire"@fr, "Franja horaria semanal"@es, "Período semanal"@pt ;
+        rdfs:comment "A predefined period of a day of the week: its morning, afternoon or evening."@en, "Un créneau prédéfini d'un jour de la semaine : le matin, l'après-midi ou le soir."@fr, "Una franja predefinida de un día de la semana: la mañana, la tarde o la noche."@es, "Um período predefinido de um dia da semana: a manhã, a tarde ou a noite."@pt ;
+    .
+
+
+    ## Properties
+    :timeBeginning
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf time:hasBeginning ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Time ;
+        rdfs:range time:Instant ;
+        rdfs:label "time beginning"@en, "début de l'horaire"@fr, "inicio del horario"@es, "início do horário"@pt ;
+        rdfs:comment "The instant at which a volunteering time begins."@en, "L'instant où commence un horaire de bénévolat."@fr, "El instante en que comienza un horario de voluntariado."@es, "O instante em que começa um horário de voluntariado."@pt ;
+    .
+
+    :timeEnd
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf time:hasEnd ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Time ;
+        rdfs:range time:Instant ;
+        rdfs:label "time end"@en, "fin de l'horaire"@fr, "fin del horario"@es, "fim do horário"@pt ;
+        rdfs:comment "The instant at which a volunteering time ends."@en, "L'instant où se termine un horaire de bénévolat."@fr, "El instante en que termina un horario de voluntariado."@es, "O instante em que termina um horário de voluntariado."@pt ;
+    .
+
+    :timeSession
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :session ;
+        owl:inverseOf :sessionTime ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Time ;
+        rdfs:range :Session ;
+        rdfs:label "time session"@en, "session de l'horaire"@fr, "sesión del horario"@es, "sessão do horário"@pt ;
+        rdfs:comment "A session held at a volunteering time."@en, "Une session qui se tient à un horaire de bénévolat."@fr, "Una sesión que se celebra en un horario de voluntariado."@es, "Uma sessão realizada em um horário de voluntariado."@pt ;
+    .
+
+
+    ## Individuals
+    :MondayMorning
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Monday morning"@en, "Lundi matin"@fr, "Lunes por la mañana"@es, "Segunda-feira de manhã"@pt ;
+        rdfs:comment "Monday from 6:00 to 12:00."@en, "Le lundi de 6 h à 12 h."@fr, "El lunes de 6:00 a 12:00."@es, "Segunda-feira das 6h às 12h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Monday ;
+                time:hour "6"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Monday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :MondayAfternoon
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Monday afternoon"@en, "Lundi après-midi"@fr, "Lunes por la tarde"@es, "Segunda-feira à tarde"@pt ;
+        rdfs:comment "Monday from 12:00 to 18:00."@en, "Le lundi de 12 h à 18 h."@fr, "El lunes de 12:00 a 18:00."@es, "Segunda-feira das 12h às 18h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Monday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Monday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :MondayEvening
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Monday evening"@en, "Lundi soir"@fr, "Lunes por la noche"@es, "Segunda-feira à noite"@pt ;
+        rdfs:comment "Monday from 18:00 to midnight."@en, "Le lundi de 18 h à minuit."@fr, "El lunes de 18:00 a medianoche."@es, "Segunda-feira das 18h à meia-noite."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Monday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Tuesday ;
+                time:hour "0"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :TuesdayMorning
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Tuesday morning"@en, "Mardi matin"@fr, "Martes por la mañana"@es, "Terça-feira de manhã"@pt ;
+        rdfs:comment "Tuesday from 6:00 to 12:00."@en, "Le mardi de 6 h à 12 h."@fr, "El martes de 6:00 a 12:00."@es, "Terça-feira das 6h às 12h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Tuesday ;
+                time:hour "6"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Tuesday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :TuesdayAfternoon
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Tuesday afternoon"@en, "Mardi après-midi"@fr, "Martes por la tarde"@es, "Terça-feira à tarde"@pt ;
+        rdfs:comment "Tuesday from 12:00 to 18:00."@en, "Le mardi de 12 h à 18 h."@fr, "El martes de 12:00 a 18:00."@es, "Terça-feira das 12h às 18h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Tuesday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Tuesday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :TuesdayEvening
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Tuesday evening"@en, "Mardi soir"@fr, "Martes por la noche"@es, "Terça-feira à noite"@pt ;
+        rdfs:comment "Tuesday from 18:00 to midnight."@en, "Le mardi de 18 h à minuit."@fr, "El martes de 18:00 a medianoche."@es, "Terça-feira das 18h à meia-noite."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Tuesday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Wednesday ;
+                time:hour "0"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :WednesdayMorning
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Wednesday morning"@en, "Mercredi matin"@fr, "Miércoles por la mañana"@es, "Quarta-feira de manhã"@pt ;
+        rdfs:comment "Wednesday from 6:00 to 12:00."@en, "Le mercredi de 6 h à 12 h."@fr, "El miércoles de 6:00 a 12:00."@es, "Quarta-feira das 6h às 12h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Wednesday ;
+                time:hour "6"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Wednesday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :WednesdayAfternoon
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Wednesday afternoon"@en, "Mercredi après-midi"@fr, "Miércoles por la tarde"@es, "Quarta-feira à tarde"@pt ;
+        rdfs:comment "Wednesday from 12:00 to 18:00."@en, "Le mercredi de 12 h à 18 h."@fr, "El miércoles de 12:00 a 18:00."@es, "Quarta-feira das 12h às 18h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Wednesday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Wednesday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :WednesdayEvening
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Wednesday evening"@en, "Mercredi soir"@fr, "Miércoles por la noche"@es, "Quarta-feira à noite"@pt ;
+        rdfs:comment "Wednesday from 18:00 to midnight."@en, "Le mercredi de 18 h à minuit."@fr, "El miércoles de 18:00 a medianoche."@es, "Quarta-feira das 18h à meia-noite."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Wednesday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Thursday ;
+                time:hour "0"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :ThursdayMorning
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Thursday morning"@en, "Jeudi matin"@fr, "Jueves por la mañana"@es, "Quinta-feira de manhã"@pt ;
+        rdfs:comment "Thursday from 6:00 to 12:00."@en, "Le jeudi de 6 h à 12 h."@fr, "El jueves de 6:00 a 12:00."@es, "Quinta-feira das 6h às 12h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Thursday ;
+                time:hour "6"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Thursday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :ThursdayAfternoon
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Thursday afternoon"@en, "Jeudi après-midi"@fr, "Jueves por la tarde"@es, "Quinta-feira à tarde"@pt ;
+        rdfs:comment "Thursday from 12:00 to 18:00."@en, "Le jeudi de 12 h à 18 h."@fr, "El jueves de 12:00 a 18:00."@es, "Quinta-feira das 12h às 18h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Thursday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Thursday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :ThursdayEvening
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Thursday evening"@en, "Jeudi soir"@fr, "Jueves por la noche"@es, "Quinta-feira à noite"@pt ;
+        rdfs:comment "Thursday from 18:00 to midnight."@en, "Le jeudi de 18 h à minuit."@fr, "El jueves de 18:00 a medianoche."@es, "Quinta-feira das 18h à meia-noite."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Thursday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Friday ;
+                time:hour "0"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :FridayMorning
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Friday morning"@en, "Vendredi matin"@fr, "Viernes por la mañana"@es, "Sexta-feira de manhã"@pt ;
+        rdfs:comment "Friday from 6:00 to 12:00."@en, "Le vendredi de 6 h à 12 h."@fr, "El viernes de 6:00 a 12:00."@es, "Sexta-feira das 6h às 12h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Friday ;
+                time:hour "6"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Friday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :FridayAfternoon
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Friday afternoon"@en, "Vendredi après-midi"@fr, "Viernes por la tarde"@es, "Sexta-feira à tarde"@pt ;
+        rdfs:comment "Friday from 12:00 to 18:00."@en, "Le vendredi de 12 h à 18 h."@fr, "El viernes de 12:00 a 18:00."@es, "Sexta-feira das 12h às 18h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Friday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Friday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :FridayEvening
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Friday evening"@en, "Vendredi soir"@fr, "Viernes por la noche"@es, "Sexta-feira à noite"@pt ;
+        rdfs:comment "Friday from 18:00 to midnight."@en, "Le vendredi de 18 h à minuit."@fr, "El viernes de 18:00 a medianoche."@es, "Sexta-feira das 18h à meia-noite."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Friday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Saturday ;
+                time:hour "0"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :SaturdayMorning
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Saturday morning"@en, "Samedi matin"@fr, "Sábado por la mañana"@es, "Sábado de manhã"@pt ;
+        rdfs:comment "Saturday from 6:00 to 12:00."@en, "Le samedi de 6 h à 12 h."@fr, "El sábado de 6:00 a 12:00."@es, "Sábado das 6h às 12h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Saturday ;
+                time:hour "6"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Saturday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :SaturdayAfternoon
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Saturday afternoon"@en, "Samedi après-midi"@fr, "Sábado por la tarde"@es, "Sábado à tarde"@pt ;
+        rdfs:comment "Saturday from 12:00 to 18:00."@en, "Le samedi de 12 h à 18 h."@fr, "El sábado de 12:00 a 18:00."@es, "Sábado das 12h às 18h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Saturday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Saturday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :SaturdayEvening
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Saturday evening"@en, "Samedi soir"@fr, "Sábado por la noche"@es, "Sábado à noite"@pt ;
+        rdfs:comment "Saturday from 18:00 to midnight."@en, "Le samedi de 18 h à minuit."@fr, "El sábado de 18:00 a medianoche."@es, "Sábado das 18h à meia-noite."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Saturday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Sunday ;
+                time:hour "0"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :SundayMorning
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Sunday morning"@en, "Dimanche matin"@fr, "Domingo por la mañana"@es, "Domingo de manhã"@pt ;
+        rdfs:comment "Sunday from 6:00 to 12:00."@en, "Le dimanche de 6 h à 12 h."@fr, "El domingo de 6:00 a 12:00."@es, "Domingo das 6h às 12h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Sunday ;
+                time:hour "6"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Sunday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :SundayAfternoon
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Sunday afternoon"@en, "Dimanche après-midi"@fr, "Domingo por la tarde"@es, "Domingo à tarde"@pt ;
+        rdfs:comment "Sunday from 12:00 to 18:00."@en, "Le dimanche de 12 h à 18 h."@fr, "El domingo de 12:00 a 18:00."@es, "Domingo das 12h às 18h."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Sunday ;
+                time:hour "12"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Sunday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+
+    :SundayEvening
+        a :WeekdayTimePeriod ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Sunday evening"@en, "Dimanche soir"@fr, "Domingo por la noche"@es, "Domingo à noite"@pt ;
+        rdfs:comment "Sunday from 18:00 to midnight."@en, "Le dimanche de 18 h à minuit."@fr, "El domingo de 18:00 a medianoche."@es, "Domingo das 18h à meia-noite."@pt ;
+        :timeBeginning [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Sunday ;
+                time:hour "18"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+        :timeEnd [
+            a time:Instant ;
+            time:inDateTime [
+                a time:GeneralDateTimeDescription ;
+                time:dayOfWeek time:Monday ;
+                time:hour "0"^^xsd:nonNegativeInteger ;
+                time:minute "0"^^xsd:nonNegativeInteger ;
+                time:second "0"^^xsd:nonNegativeInteger ;
+            ] ;
+        ] ;
+    .
+}

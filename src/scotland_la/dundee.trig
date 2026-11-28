@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix geosparql:       <http://www.opengis.net/ont/geosparql#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Areas
+    :Dundee
+        :geometry [
+            geosparql:asWKT "POLYGON ((-3.1028 56.4787, -3.0754 56.4870, -3.0558 56.4861, -3.0557 56.4986, -3.0335 56.5050, -3.0095 56.5044, -2.9786 56.4976, -2.9708 56.5026, -2.9530 56.5025, -2.9464 56.5066, -2.9401 56.5034, -2.9205 56.5050, -2.9149 56.4997, -2.8947 56.4962, -2.8618 56.4987, -2.8566 56.4953, -2.8362 56.4949, -2.8308 56.4883, -2.8382 56.4780, -2.8274 56.4680, -2.8599 56.4599, -2.8724 56.4597, -2.8906 56.4654, -2.9373 56.4621, -2.9923 56.4456, -3.0357 56.4419, -3.0621 56.4614, -3.0908 56.4599, -3.1028 56.4787))"^^geosparql:wktLiteral ;
+        ] ;
+    .
+}

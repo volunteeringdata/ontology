@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Session
+        a owl:Class ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Session"@en, "Session"@fr, "Sesión"@es, "Sessão"@pt ;
+        rdfs:comment "A time and place at which an activity that involves volunteers happens."@en, "Un moment et un lieu où se déroule une activité qui fait appel à des bénévoles."@fr, "Un momento y un lugar en que se desarrolla una actividad en la que participan voluntarios."@es, "Um horário e um local em que acontece uma atividade que envolve voluntários."@pt ;
+    .
+
+
+    ## Properties
+    :sessionActivity
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :activity ;
+        owl:inverseOf :activitySession ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Session ;
+        rdfs:range :Activity ;
+        rdfs:label "session activity"@en, "activité de la session"@fr, "actividad de la sesión"@es, "atividade da sessão"@pt ;
+        rdfs:comment "The volunteering activity that happens in a session."@en, "L'activité bénévole qui se déroule pendant une session."@fr, "La actividad de voluntariado que se desarrolla en una sesión."@es, "A atividade de voluntariado que acontece em uma sessão."@pt ;
+    .
+
+    :sessionLocation
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :location ;
+        owl:inverseOf :locationSession ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Session ;
+        rdfs:range :Location ;
+        rdfs:label "session location"@en, "lieu de la session"@fr, "ubicación de la sesión"@es, "local da sessão"@pt ;
+        rdfs:comment "The place where a session is held."@en, "Le lieu où se tient une session."@fr, "El lugar donde se celebra una sesión."@es, "O local onde uma sessão é realizada."@pt ;
+    .
+
+    :sessionTime
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :time ;
+        owl:inverseOf :timeSession ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :Session ;
+        rdfs:range :Time ;
+        rdfs:label "session time"@en, "horaire de la session"@fr, "horario de la sesión"@es, "horário da sessão"@pt ;
+        rdfs:comment "The time at which a session is held."@en, "L'horaire auquel se tient une session."@fr, "El horario en que se celebra una sesión."@es, "O horário em que uma sessão é realizada."@pt ;
+    .
+}

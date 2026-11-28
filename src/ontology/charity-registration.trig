@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix foaf:            <http://xmlns.com/foaf/0.1/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :CharityRegistration
+        a owl:Class ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:label "Charity registration"@en, "Enregistrement caritatif"@fr, "Registro benéfico"@es, "Registro beneficente"@pt ;
+        rdfs:comment "The registration of a volunteer-involving organisation with a charity regulator."@en, "L'enregistrement d'une organisation qui fait appel à des bénévoles auprès d'un régulateur des organismes caritatifs."@fr, "El registro de una organización que cuenta con voluntarios ante un regulador de organizaciones benéficas."@es, "O registro de uma organização que envolve voluntários junto a um regulador de entidades beneficentes."@pt ;
+    .
+
+
+    ## Properties
+    :charityRegistrationOrganisation
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :organisation ;
+        owl:inverseOf :organisationCharityRegistration ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :CharityRegistration ;
+        rdfs:range :Organisation ;
+        rdfs:label "charity registration organisation"@en, "organisation enregistrée"@fr, "organización registrada"@es, "organização registrada"@pt ;
+        rdfs:comment "The organisation that a charity registration is for."@en, "L'organisation qui fait l'objet d'un enregistrement caritatif."@fr, "La organización a la que corresponde un registro benéfico."@es, "A organização à qual um registro beneficente se refere."@pt ;
+    .
+
+    :charityRegistrationRegistrar
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf :registrar ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :CharityRegistration ;
+        rdfs:range foaf:Organization ;
+        rdfs:label "charity registration registrar"@en, "régulateur de l'enregistrement caritatif"@fr, "regulador del registro benéfico"@es, "regulador do registro beneficente"@pt ;
+        rdfs:comment "The charity regulator with which an organisation is registered."@en, "Le régulateur des organismes caritatifs auprès duquel une organisation est enregistrée."@fr, "El regulador de organizaciones benéficas ante el que está registrada una organización."@es, "O regulador de entidades beneficentes junto ao qual uma organização está registrada."@pt ;
+    .
+
+    :charityRegistrationRegistrationNumber
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf :registrationNumber ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        rdfs:domain :CharityRegistration ;
+        rdfs:range xsd:string ;
+        rdfs:label "charity registration number"@en, "numéro d'enregistrement caritatif"@fr, "número de registro benéfico"@es, "número de registro beneficente"@pt ;
+        rdfs:comment "The number a charity regulator gives to a registered organisation."@en, "Le numéro qu'un régulateur des organismes caritatifs attribue à une organisation enregistrée."@fr, "El número que un regulador de organizaciones benéficas asigna a una organización registrada."@es, "O número que um regulador de entidades beneficentes atribui a uma organização registrada."@pt ;
+    .
+}

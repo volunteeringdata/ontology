@@ -1,0 +1,220 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2026 Crown copyright
+
+## Namespaces
+prefix mf:              <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+# Not dereferenceable; see https://w3c.github.io/data-shapes/data-shapes-test-suite/
+prefix sht:             <http://www.w3.org/ns/shacl-test#>
+prefix volunteering:    <https://ns.volunteeringdata.io/>
+
+
+## Graph
+<https://ns.volunteeringdata.io/tests/0.1.0> {
+    ## Manifest
+    <https://ns.volunteeringdata.io/tests/>
+        a mf:Manifest ;
+        rdfs:label "SHACL test suite for the Volunteering and Social Action Ontology" ;
+        mf:entries (
+            ## Ontologies
+            [
+                a sht:Validate ;
+                rdfs:label "The ontology's own data, such as the weekday time periods and the local authorities, conforms to the shapes" ;
+                mf:action [
+                    sht:dataGraph <https://ns.volunteeringdata.io/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms true ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+
+            ## Shapes
+            [
+                a sht:Validate ;
+                rdfs:label "The shapes conform to themselves" ;
+                mf:action [
+                    sht:dataGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms true ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+
+            ## Examples
+            [
+                a sht:Validate ;
+                rdfs:label "The beach clean example conforms" ;
+                mf:action [
+                    sht:dataGraph <https://example.volunteeringdata.io/examples/beach-clean/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms true ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+            [
+                a sht:Validate ;
+                rdfs:label "The flood response example fails, as whether it requires emergency participation is text, not a boolean" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of ActivityShape, which cannot be named from this graph." ;
+                mf:action [
+                    sht:dataGraph <https://example.volunteeringdata.io/examples/activity-emergency-participation-text/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms false ;
+                    sh:result [
+                        a sh:ValidationResult ;
+                        sh:focusNode <https://example.org/activity/flood-response> ;
+                        sh:resultPath volunteering:activityRequiresEmergencyParticipation ;
+                        sh:value "yes" ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                    ] ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+            [
+                a sht:Validate ;
+                rdfs:label "The reading group example fails, as its session's location is text, not a location" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of SessionShape, which cannot be named from this graph." ;
+                mf:action [
+                    sht:dataGraph <https://example.volunteeringdata.io/examples/session-location-text/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms false ;
+                    sh:result [
+                        a sh:ValidationResult ;
+                        sh:focusNode <https://example.org/activity/reading-group/tuesday> ;
+                        sh:resultPath volunteering:sessionLocation ;
+                        sh:value "Leith Library"@en ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;
+                    ] ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+            [
+                a sht:Validate ;
+                rdfs:label "The litter pick example fails, as its title has no language tag" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of ActivityShape, which cannot be named from this graph." ;
+                mf:action [
+                    sht:dataGraph <https://example.volunteeringdata.io/examples/activity-title-untagged/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms false ;
+                    sh:result [
+                        a sh:ValidationResult ;
+                        sh:focusNode <https://example.org/activity/litter-pick> ;
+                        sh:resultPath volunteering:activityTitle ;
+                        sh:value "Litter pick" ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                    ] ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+            [
+                a sht:Validate ;
+                rdfs:label "The Leith Links example fails, as its latitude is a decimal, not a double" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of LocationShape, which cannot be named from this graph." ;
+                mf:action [
+                    sht:dataGraph <https://example.volunteeringdata.io/examples/location-latitude-decimal/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms false ;
+                    sh:result [
+                        a sh:ValidationResult ;
+                        sh:focusNode <https://example.org/location/leith-links> ;
+                        sh:resultPath volunteering:locationLatitude ;
+                        sh:value 55.9701 ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                    ] ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+            [
+                a sht:Validate ;
+                rdfs:label "The Green Hands example fails, as its name has a language tag, though names are plain strings" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of OrganisationShape, which cannot be named from this graph." ;
+                mf:action [
+                    sht:dataGraph <https://example.volunteeringdata.io/examples/organisation-name-tagged/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms false ;
+                    sh:result [
+                        a sh:ValidationResult ;
+                        sh:focusNode <https://example.org/organisation/green-hands> ;
+                        sh:resultPath volunteering:organisationName ;
+                        sh:value "Green Hands"@en ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                    ] ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+            [
+                a sht:Validate ;
+                rdfs:label "The Green Hands website example fails, as its website is text, not an IRI" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of OrganisationShape, which cannot be named from this graph." ;
+                mf:action [
+                    sht:dataGraph <https://example.volunteeringdata.io/examples/organisation-website-text/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms false ;
+                    sh:result [
+                        a sh:ValidationResult ;
+                        sh:focusNode <https://example.org/organisation/green-hands> ;
+                        sh:resultPath volunteering:organisationWebsite ;
+                        sh:value "https://example.org/green-hands" ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;
+                    ] ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+            [
+                a sht:Validate ;
+                rdfs:label "The helper example fails, as its minimum age is negative" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of RoleShape, which cannot be named from this graph." ;
+                mf:action [
+                    sht:dataGraph <https://example.volunteeringdata.io/examples/role-minimum-age-negative/0.1.0> ;
+                    sht:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+                ] ;
+                mf:result [
+                    a sh:ValidationReport ;
+                    sh:conforms false ;
+                    sh:result [
+                        a sh:ValidationResult ;
+                        sh:focusNode <https://example.org/activity/litter-pick/helper> ;
+                        sh:resultPath volunteering:roleMinimumAge ;
+                        sh:value -1 ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:MinInclusiveConstraintComponent ;
+                    ] ;
+                ] ;
+                mf:status sht:approved ;
+            ]
+        ) ;
+    .
+}

@@ -1,0 +1,453 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos:            <http://www.w3.org/2004/02/skos/core#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Skill
+        a skos:Concept, owl:Class ;
+        rdfs:subClassOf skos:Concept ;
+        skos:topConceptOf :Taxonomy ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:prefLabel "Skill"@en, "Compétence"@fr, "Habilidad"@es, "Habilidade"@pt ;
+        skos:definition "Any skill related to volunteering activities."@en, "Toute compétence liée aux activités bénévoles."@fr, "Cualquier habilidad relacionada con las actividades de voluntariado."@es, "Qualquer habilidade relacionada a atividades de voluntariado."@pt ;
+    .
+
+
+    ## Concepts
+    ### Communication
+    :Communication
+        a skos:Concept ;
+        skos:broader :Skill ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Communication"@en, "Communication"@fr, "Comunicación"@es, "Comunicação"@pt ;
+        skos:definition "Skills related to verbal, written, and interpersonal communication in volunteering contexts."@en, "Compétences liées à la communication orale, écrite et interpersonnelle dans le cadre du bénévolat."@fr, "Habilidades relacionadas con la comunicación verbal, escrita e interpersonal en contextos de voluntariado."@es, "Habilidades relacionadas à comunicação verbal, escrita e interpessoal em contextos de voluntariado."@pt ;
+    .
+
+    :ClearSpokenCommunication
+        a skos:Concept ;
+        skos:broader :Communication ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Clear spoken communication"@en, "Expression orale claire"@fr, "Expresión oral clara"@es, "Comunicação oral clara"@pt ;
+        skos:definition "Ability to speak clearly and convey information effectively."@en, "Capacité à s'exprimer clairement et à transmettre efficacement des informations."@fr, "Capacidad de hablar con claridad y transmitir información de forma eficaz."@es, "Capacidade de falar com clareza e transmitir informações de forma eficaz."@pt ;
+    .
+
+    :ActiveListening
+        a skos:Concept ;
+        skos:broader :Communication ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Active listening"@en, "Écoute active"@fr, "Escucha activa"@es, "Escuta ativa"@pt ;
+        skos:definition "Ability to listen attentively and respond appropriately."@en, "Capacité à écouter attentivement et à répondre de manière appropriée."@fr, "Capacidad de escuchar con atención y responder de forma adecuada."@es, "Capacidade de ouvir com atenção e responder de forma adequada."@pt ;
+    .
+
+    :RelayAccurateInformation
+        a skos:Concept ;
+        skos:broader :Communication ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Ability to relay accurate information"@en, "Capacité à transmettre des informations exactes"@fr, "Capacidad de transmitir información precisa"@es, "Capacidade de repassar informações precisas"@pt ;
+        skos:definition "Ability to pass on information accurately and without distortion."@en, "Capacité à transmettre des informations fidèlement et sans les déformer."@fr, "Capacidad de transmitir información con precisión y sin distorsionarla."@es, "Capacidade de repassar informações com precisão e sem distorções."@pt ;
+    .
+
+    :PhoneOnlineSupport
+        a skos:Concept ;
+        skos:broader :Communication ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Supporting people via phone/online"@en, "Accompagnement de personnes par téléphone ou en ligne"@fr, "Apoyo a personas por teléfono o en línea"@es, "Apoio a pessoas por telefone ou on-line"@pt ;
+        skos:definition "Ability to provide support and assistance remotely via phone or online channels."@en, "Capacité à apporter soutien et assistance à distance, par téléphone ou en ligne."@fr, "Capacidad de prestar apoyo y asistencia a distancia por teléfono o por canales en línea."@es, "Capacidade de oferecer apoio e assistência a distância, por telefone ou por canais on-line."@pt ;
+    .
+
+    :RadioUse
+        a skos:Concept ;
+        skos:broader :Communication ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Use of radios / walkie-talkies"@en, "Utilisation de radios et de talkies-walkies"@fr, "Uso de radios y walkie-talkies"@es, "Uso de rádios e walkie-talkies"@pt ;
+        skos:definition "Ability to operate radios and walkie-talkies for communication."@en, "Capacité à utiliser des radios et des talkies-walkies pour communiquer."@fr, "Capacidad de manejar radios y walkie-talkies para comunicarse."@es, "Capacidade de operar rádios e walkie-talkies para se comunicar."@pt ;
+    .
+
+    :PublicEngagement
+        a skos:Concept ;
+        skos:broader :Communication ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Confidence engaging with the public or groups"@en, "Aisance dans les échanges avec le public ou des groupes"@fr, "Seguridad al relacionarse con el público o con grupos"@es, "Desenvoltura para interagir com o público ou com grupos"@pt ;
+        skos:definition "Confidence and ability to engage with members of the public or groups."@en, "Assurance et capacité à échanger avec le public ou avec des groupes."@fr, "Seguridad y capacidad para relacionarse con el público o con grupos."@es, "Confiança e capacidade para interagir com o público ou com grupos."@pt ;
+    .
+
+    ### Digital & Technology
+    :DigitalAndTechnology
+        a skos:Concept ;
+        skos:broader :Skill ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Digital and technology"@en, "Numérique et technologies"@fr, "Competencias digitales y tecnológicas"@es, "Habilidades digitais e tecnológicas"@pt ;
+        skos:definition "Skills related to digital tools, technology, and IT in volunteering contexts."@en, "Compétences liées aux outils numériques, à la technologie et à l'informatique dans le cadre du bénévolat."@fr, "Habilidades relacionadas con las herramientas digitales, la tecnología y la informática en contextos de voluntariado."@es, "Habilidades relacionadas a ferramentas digitais, tecnologia e informática em contextos de voluntariado."@pt ;
+    .
+
+    :BasicITSkills
+        a skos:Concept ;
+        skos:broader :DigitalAndTechnology ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Basic IT skills"@en, "Compétences informatiques de base"@fr, "Conocimientos básicos de informática"@es, "Conhecimentos básicos de informática"@pt ;
+        skos:definition "Fundamental computer and information technology skills."@en, "Compétences fondamentales en informatique et en technologies de l'information."@fr, "Habilidades fundamentales de informática y tecnologías de la información."@es, "Habilidades fundamentais de informática e tecnologia da informação."@pt ;
+    .
+
+    :SmartphoneUse
+        a skos:Concept ;
+        skos:broader :DigitalAndTechnology ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Confident smartphone use (maps, messaging, camera)"@en, "Utilisation aisée d'un smartphone (cartes, messagerie, appareil photo)"@fr, "Manejo con soltura del teléfono móvil (mapas, mensajería, cámara)"@es, "Domínio do celular (mapas, mensagens, câmera)"@pt ;
+        skos:definition "Confident use of smartphone features including maps, messaging, and camera."@en, "Utilisation aisée des fonctions d'un smartphone, notamment les cartes, la messagerie et l'appareil photo."@fr, "Manejo con soltura de las funciones del teléfono móvil, como los mapas, la mensajería y la cámara."@es, "Uso com desenvoltura dos recursos do celular, como mapas, mensagens e câmera."@pt ;
+    .
+
+    :RemoteCommunicationTools
+        a skos:Concept ;
+        skos:broader :DigitalAndTechnology ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Familiarity with remote communication tools"@en, "Maîtrise des outils de communication à distance"@fr, "Familiaridad con herramientas de comunicación a distancia"@es, "Familiaridade com ferramentas de comunicação remota"@pt ;
+        skos:definition "Familiarity with video conferencing, messaging platforms, and other remote communication tools."@en, "Connaissance de la visioconférence, des plateformes de messagerie et d'autres outils de communication à distance."@fr, "Familiaridad con las videoconferencias, las plataformas de mensajería y otras herramientas de comunicación a distancia."@es, "Familiaridade com videoconferência, plataformas de mensagens e outras ferramentas de comunicação remota."@pt ;
+    .
+
+    :DataEntryAndReporting
+        a skos:Concept ;
+        skos:broader :DigitalAndTechnology ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Simple data entry and reporting"@en, "Saisie de données et comptes rendus simples"@fr, "Introducción de datos e informes sencillos"@es, "Entrada de dados e relatórios simples"@pt ;
+        skos:definition "Ability to perform simple data entry and produce basic reports."@en, "Capacité à saisir des données simples et à produire des rapports de base."@fr, "Capacidad de introducir datos sencillos y elaborar informes básicos."@es, "Capacidade de fazer entrada de dados simples e produzir relatórios básicos."@pt ;
+    .
+
+    :SocialMediaHandling
+        a skos:Concept ;
+        skos:broader :DigitalAndTechnology ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Responsible handling of social media"@en, "Usage responsable des réseaux sociaux"@fr, "Uso responsable de las redes sociales"@es, "Uso responsável das redes sociais"@pt ;
+        skos:definition "Ability to use social media responsibly and appropriately in a volunteering context."@en, "Capacité à utiliser les réseaux sociaux de manière responsable et appropriée dans le cadre du bénévolat."@fr, "Capacidad de usar las redes sociales de forma responsable y adecuada en un contexto de voluntariado."@es, "Capacidade de usar as redes sociais de forma responsável e adequada em um contexto de voluntariado."@pt ;
+    .
+
+    ### Personal & Interpersonal
+    :PersonalAndInterpersonal
+        a skos:Concept ;
+        skos:broader :Skill ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Personal and interpersonal"@en, "Qualités personnelles et relationnelles"@fr, "Habilidades personales e interpersonales"@es, "Habilidades pessoais e interpessoais"@pt ;
+        skos:definition "Personal qualities and interpersonal skills relevant to volunteering."@en, "Qualités personnelles et compétences relationnelles utiles au bénévolat."@fr, "Cualidades personales y habilidades interpersonales relevantes para el voluntariado."@es, "Qualidades pessoais e habilidades interpessoais relevantes para o voluntariado."@pt ;
+    .
+
+    :EmpathyAndCompassion
+        a skos:Concept ;
+        skos:broader :PersonalAndInterpersonal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Empathy and compassion"@en, "Empathie et compassion"@fr, "Empatía y compasión"@es, "Empatia e compaixão"@pt ;
+        skos:definition "Ability to understand and share the feelings of others with care and concern."@en, "Capacité à comprendre et à partager les sentiments d'autrui avec bienveillance et attention."@fr, "Capacidad de comprender y compartir los sentimientos de los demás con cariño y consideración."@es, "Capacidade de compreender e compartilhar os sentimentos dos outros com cuidado e atenção."@pt ;
+    .
+
+    :CalmnessUnderPressure
+        a skos:Concept ;
+        skos:broader :PersonalAndInterpersonal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Calmness under pressure"@en, "Sang-froid sous pression"@fr, "Calma bajo presión"@es, "Calma sob pressão"@pt ;
+        skos:definition "Ability to remain calm and composed in stressful or high-pressure situations."@en, "Capacité à rester calme et posé dans des situations stressantes ou sous forte pression."@fr, "Capacidad de mantener la calma y la compostura en situaciones estresantes o de mucha presión."@es, "Capacidade de manter a calma e a compostura em situações estressantes ou de muita pressão."@pt ;
+    .
+
+    :PatienceAndUnderstanding
+        a skos:Concept ;
+        skos:broader :PersonalAndInterpersonal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Patience and understanding"@en, "Patience et compréhension"@fr, "Paciencia y comprensión"@es, "Paciência e compreensão"@pt ;
+        skos:definition "Ability to be patient and show understanding towards others."@en, "Capacité à faire preuve de patience et de compréhension envers les autres."@fr, "Capacidad de ser paciente y mostrar comprensión hacia los demás."@es, "Capacidade de ter paciência e demonstrar compreensão com os outros."@pt ;
+    .
+
+    :ReliabilityAndTrustworthiness
+        a skos:Concept ;
+        skos:broader :PersonalAndInterpersonal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Reliability and trustworthiness"@en, "Fiabilité et intégrité"@fr, "Fiabilidad y honradez"@es, "Responsabilidade e confiabilidade"@pt ;
+        skos:definition "Being dependable, consistent, and worthy of trust."@en, "Le fait d'être fiable, constant et digne de confiance."@fr, "Ser fiable, constante y digno de confianza."@es, "Ser responsável, constante e digno de confiança."@pt ;
+    .
+
+    :ProfessionalBoundaries
+        a skos:Concept ;
+        skos:broader :PersonalAndInterpersonal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Respect for professional boundaries"@en, "Respect des limites professionnelles"@fr, "Respeto de los límites profesionales"@es, "Respeito aos limites profissionais"@pt ;
+        skos:definition "Ability to maintain appropriate professional boundaries in volunteering relationships."@en, "Capacité à maintenir des limites professionnelles appropriées dans les relations de bénévolat."@fr, "Capacidad de mantener límites profesionales adecuados en las relaciones de voluntariado."@es, "Capacidade de manter limites profissionais adequados nas relações de voluntariado."@pt ;
+    .
+
+    :CulturalSensitivity
+        a skos:Concept ;
+        skos:broader :PersonalAndInterpersonal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Cultural sensitivity"@en, "Sensibilité interculturelle"@fr, "Sensibilidad cultural"@es, "Sensibilidade cultural"@pt ;
+        skos:definition "Awareness of and respect for cultural differences and diversity."@en, "Conscience et respect des différences culturelles et de la diversité."@fr, "Conciencia y respeto de las diferencias culturales y la diversidad."@es, "Consciência e respeito pelas diferenças culturais e pela diversidade."@pt ;
+    .
+
+    :TraumaInformedAwareness
+        a skos:Concept ;
+        skos:broader :PersonalAndInterpersonal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Trauma-informed awareness"@en, "Sensibilisation aux traumatismes"@fr, "Enfoque informado sobre el trauma"@es, "Abordagem informada sobre trauma"@pt ;
+        skos:definition "Understanding of trauma and its effects, and ability to respond sensitively."@en, "Compréhension des traumatismes et de leurs effets, et capacité à y répondre avec délicatesse."@fr, "Comprensión del trauma y sus efectos, y capacidad de responder con sensibilidad."@es, "Compreensão do trauma e de seus efeitos, e capacidade de responder com sensibilidade."@pt ;
+    .
+
+    :ConflictDeescalation
+        a skos:Concept ;
+        skos:broader :PersonalAndInterpersonal ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Conflict de-escalation"@en, "Désescalade des conflits"@fr, "Desescalada de conflictos"@es, "Desescalada de conflitos"@pt ;
+        skos:definition "Ability to reduce tension and resolve conflicts calmly."@en, "Capacité à apaiser les tensions et à résoudre les conflits avec calme."@fr, "Capacidad de reducir la tensión y resolver conflictos con calma."@es, "Capacidade de reduzir tensões e resolver conflitos com calma."@pt ;
+    .
+
+    ### Practical & Operational
+    :PracticalAndOperational
+        a skos:Concept ;
+        skos:broader :Skill ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Practical and operational"@en, "Compétences pratiques et opérationnelles"@fr, "Habilidades prácticas y operativas"@es, "Habilidades práticas e operacionais"@pt ;
+        skos:definition "Practical and operational skills for hands-on volunteering tasks."@en, "Compétences pratiques et opérationnelles pour les missions bénévoles de terrain."@fr, "Habilidades prácticas y operativas para tareas de voluntariado sobre el terreno."@es, "Habilidades práticas e operacionais para tarefas práticas de voluntariado."@pt ;
+    .
+
+    :Logistics
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Logistics (sorting, packing, distributing supplies)"@en, "Logistique (tri, emballage, distribution de fournitures)"@fr, "Logística (clasificación, embalaje y reparto de suministros)"@es, "Logística (triagem, embalagem e distribuição de suprimentos)"@pt ;
+        skos:definition "Ability to sort, pack, and distribute supplies and materials."@en, "Capacité à trier, emballer et distribuer des fournitures et du matériel."@fr, "Capacidad de clasificar, embalar y repartir suministros y materiales."@es, "Capacidade de separar, embalar e distribuir suprimentos e materiais."@pt ;
+    .
+
+    :ShelterSupport
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Shelter support (setting up spaces, helping evacuees)"@en, "Soutien en centre d'hébergement (aménagement des lieux, aide aux personnes évacuées)"@fr, "Apoyo en albergues (preparación de espacios, ayuda a personas evacuadas)"@es, "Apoio em abrigos (montagem de espaços, ajuda a pessoas desalojadas)"@pt ;
+        skos:definition "Ability to set up shelter spaces and support evacuees or displaced individuals."@en, "Capacité à aménager des lieux d'hébergement et à soutenir les personnes évacuées ou déplacées."@fr, "Capacidad de preparar espacios de albergue y apoyar a personas evacuadas o desplazadas."@es, "Capacidade de montar espaços de abrigo e apoiar pessoas evacuadas ou desalojadas."@pt ;
+    .
+
+    :BasicRecordKeeping
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Basic record keeping"@en, "Tenue de registres de base"@fr, "Mantenimiento básico de registros"@es, "Manutenção básica de registros"@pt ;
+        skos:definition "Ability to maintain basic records and documentation."@en, "Capacité à tenir des registres et une documentation de base."@fr, "Capacidad de llevar registros y documentación básicos."@es, "Capacidade de manter registros e documentação básicos."@pt ;
+    .
+
+    :BasicEquipmentUse
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Use of basic equipment (sandbags, barriers, tools)"@en, "Utilisation d'équipements de base (sacs de sable, barrières, outils)"@fr, "Uso de equipos básicos (sacos terreros, barreras, herramientas)"@es, "Uso de equipamentos básicos (sacos de areia, barreiras, ferramentas)"@pt ;
+        skos:definition "Ability to use basic equipment such as sandbags, barriers, and hand tools."@en, "Capacité à utiliser des équipements de base tels que des sacs de sable, des barrières et des outils à main."@fr, "Capacidad de usar equipos básicos como sacos terreros, barreras y herramientas manuales."@es, "Capacidade de usar equipamentos básicos, como sacos de areia, barreiras e ferramentas manuais."@pt ;
+    .
+
+    :NavigationAndOrientation
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Navigation and orientation"@en, "Navigation et orientation"@fr, "Navegación y orientación"@es, "Navegação e orientação"@pt ;
+        skos:definition "Ability to navigate and orient oneself using maps, compasses, or GPS."@en, "Capacité à s'orienter et à se repérer à l'aide de cartes, de boussoles ou d'un GPS."@fr, "Capacidad de orientarse y desplazarse con mapas, brújulas o GPS."@es, "Capacidade de se orientar e se localizar usando mapas, bússolas ou GPS."@pt ;
+    .
+
+    :Driving
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Driving (car, van, off-road vehicles)"@en, "Conduite (voiture, fourgon, véhicules tout-terrain)"@fr, "Conducción (coche, furgoneta, vehículos todoterreno)"@es, "Direção (carro, van, veículos off-road)"@pt ;
+        skos:definition "Ability to drive cars, vans, or off-road vehicles."@en, "Capacité à conduire des voitures, des fourgons ou des véhicules tout-terrain."@fr, "Capacidad de conducir coches, furgonetas o vehículos todoterreno."@es, "Capacidade de dirigir carros, vans ou veículos off-road."@pt ;
+    .
+
+    :CrowdQueueManagement
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Crowd/queue management"@en, "Gestion des foules et des files d'attente"@fr, "Gestión de multitudes y colas"@es, "Gestão de multidões e filas"@pt ;
+        skos:definition "Ability to manage crowds and queues safely and efficiently."@en, "Capacité à gérer les foules et les files d'attente de manière sûre et efficace."@fr, "Capacidad de gestionar multitudes y colas de forma segura y eficiente."@es, "Capacidade de gerenciar multidões e filas com segurança e eficiência."@pt ;
+    .
+
+    :PilotLicense
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Pilot licence"@en, "Licence de pilote"@fr, "Licencia de piloto"@es, "Licença de piloto"@pt ;
+        skos:definition "Holder of a valid pilot licence for aircraft operation."@en, "Titulaire d'une licence de pilote en cours de validité pour piloter des aéronefs."@fr, "Titular de una licencia de piloto vigente para operar aeronaves."@es, "Titular de uma licença de piloto válida para operar aeronaves."@pt ;
+    .
+
+    :HGVCategoryD
+        a skos:Concept ;
+        skos:broader :PracticalAndOperational ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "HGV/Category D"@en, "Permis poids lourd / catégorie D"@fr, "Permiso de vehículos pesados / categoría D"@es, "Habilitação para veículos pesados / categoria D"@pt ;
+        skos:definition "Holder of an HGV or Category D driving licence for large vehicles."@en, "Titulaire d'un permis poids lourd ou de catégorie D pour la conduite de grands véhicules."@fr, "Titular de un permiso de conducción de vehículos pesados o de categoría D para vehículos grandes."@es, "Titular de habilitação para veículos pesados ou de categoria D para conduzir veículos de grande porte."@pt ;
+    .
+
+    ### Safety & Emergency Awareness
+    :SafetyAndEmergencyAwareness
+        a skos:Concept ;
+        skos:broader :Skill ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Safety and emergency awareness"@en, "Sécurité et sensibilisation aux urgences"@fr, "Seguridad y preparación ante emergencias"@es, "Segurança e preparo para emergências"@pt ;
+        skos:definition "Skills related to safety procedures and emergency awareness in volunteering contexts."@en, "Compétences liées aux procédures de sécurité et à la sensibilisation aux situations d'urgence dans le cadre du bénévolat."@fr, "Habilidades relacionadas con los procedimientos de seguridad y la preparación ante emergencias en contextos de voluntariado."@es, "Habilidades relacionadas a procedimentos de segurança e ao preparo para emergências em contextos de voluntariado."@pt ;
+    .
+
+    :EmergencyBriefings
+        a skos:Concept ;
+        skos:broader :SafetyAndEmergencyAwareness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Understanding emergency briefings and instructions"@en, "Compréhension des consignes et instructions d'urgence"@fr, "Comprensión de las sesiones informativas e instrucciones de emergencia"@es, "Compreensão de orientações e instruções de emergência"@pt ;
+        skos:definition "Ability to understand and follow emergency briefings and instructions."@en, "Capacité à comprendre et à suivre les consignes et instructions d'urgence."@fr, "Capacidad de comprender y seguir las sesiones informativas e instrucciones de emergencia."@es, "Capacidade de compreender e seguir orientações e instruções de emergência."@pt ;
+    .
+
+    :BasicSafeguarding
+        a skos:Concept ;
+        skos:broader :SafetyAndEmergencyAwareness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Basic safeguarding knowledge"@en, "Notions de base en protection des personnes vulnérables"@fr, "Conocimientos básicos de protección de personas vulnerables"@es, "Noções básicas de proteção de pessoas vulneráveis"@pt ;
+        skos:definition "Understanding of basic safeguarding principles and practices."@en, "Compréhension des principes et pratiques de base en matière de protection des personnes vulnérables."@fr, "Comprensión de los principios y prácticas básicos de protección de personas vulnerables."@es, "Compreensão dos princípios e práticas básicos de proteção de pessoas vulneráveis."@pt ;
+    .
+
+    :RiskAwareness
+        a skos:Concept ;
+        skos:broader :SafetyAndEmergencyAwareness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Risk awareness (water, fire, structure, debris)"@en, "Conscience des risques (eau, feu, structures, débris)"@fr, "Conciencia de los riesgos (agua, fuego, estructuras, escombros)"@es, "Percepção de riscos (água, fogo, estruturas, destroços)"@pt ;
+        skos:definition "Awareness of environmental risks including water, fire, structural, and debris hazards."@en, "Conscience des risques environnementaux, notamment ceux liés à l'eau, au feu, aux structures et aux débris."@fr, "Conciencia de los riesgos del entorno, como los relacionados con el agua, el fuego, las estructuras y los escombros."@es, "Percepção dos riscos ambientais, incluindo os relacionados a água, fogo, estruturas e destroços."@pt ;
+    .
+
+    :SafeManualHandling
+        a skos:Concept ;
+        skos:broader :SafetyAndEmergencyAwareness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Safe manual handling"@en, "Manutention manuelle en sécurité"@fr, "Manipulación manual segura de cargas"@es, "Movimentação manual segura de cargas"@pt ;
+        skos:definition "Knowledge of safe lifting and manual handling techniques."@en, "Connaissance des techniques de levage et de manutention manuelle sans risque."@fr, "Conocimiento de técnicas seguras de levantamiento y manipulación manual de cargas."@es, "Conhecimento de técnicas seguras de levantamento e movimentação manual de cargas."@pt ;
+    .
+
+    :IncidentReporting
+        a skos:Concept ;
+        skos:broader :SafetyAndEmergencyAwareness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Incident reporting"@en, "Signalement des incidents"@fr, "Notificación de incidentes"@es, "Comunicação de incidentes"@pt ;
+        skos:definition "Ability to accurately report incidents and safety concerns."@en, "Capacité à signaler avec précision les incidents et les problèmes de sécurité."@fr, "Capacidad de notificar con precisión incidentes y problemas de seguridad."@es, "Capacidade de comunicar com precisão incidentes e preocupações de segurança."@pt ;
+    .
+
+    :BasicFirstAid
+        a skos:Concept ;
+        skos:broader :SafetyAndEmergencyAwareness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Basic first aid knowledge"@en, "Notions de premiers secours"@fr, "Conocimientos básicos de primeros auxilios"@es, "Noções básicas de primeiros socorros"@pt ;
+        skos:definition "Basic knowledge of first aid procedures and techniques."@en, "Connaissance de base des gestes et techniques de premiers secours."@fr, "Conocimientos básicos de los procedimientos y técnicas de primeros auxilios."@es, "Conhecimentos básicos de procedimentos e técnicas de primeiros socorros."@pt ;
+    .
+
+    :FireSafetyAwareness
+        a skos:Concept ;
+        skos:broader :SafetyAndEmergencyAwareness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Fire safety awareness"@en, "Sensibilisation à la sécurité incendie"@fr, "Conocimientos de seguridad contra incendios"@es, "Noções de segurança contra incêndio"@pt ;
+        skos:definition "Awareness of fire safety procedures and prevention measures."@en, "Connaissance des procédures de sécurité incendie et des mesures de prévention."@fr, "Conocimiento de los procedimientos de seguridad contra incendios y de las medidas de prevención."@es, "Conhecimento dos procedimentos de segurança contra incêndio e das medidas de prevenção."@pt ;
+    .
+
+    :WaterSafetyAwareness
+        a skos:Concept ;
+        skos:broader :SafetyAndEmergencyAwareness ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Water safety awareness"@en, "Sensibilisation à la sécurité aquatique"@fr, "Conocimientos de seguridad acuática"@es, "Noções de segurança aquática"@pt ;
+        skos:definition "Awareness of water safety procedures and drowning prevention."@en, "Connaissance des règles de sécurité aquatique et de prévention des noyades."@fr, "Conocimiento de los procedimientos de seguridad acuática y de prevención de ahogamientos."@es, "Conhecimento dos procedimentos de segurança aquática e de prevenção de afogamentos."@pt ;
+    .
+
+    ### Teamwork & Leadership
+    :TeamworkAndLeadership
+        a skos:Concept ;
+        skos:broader :Skill ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Teamwork and leadership"@en, "Travail d'équipe et leadership"@fr, "Trabajo en equipo y liderazgo"@es, "Trabalho em equipe e liderança"@pt ;
+        skos:definition "Skills related to working in teams and providing leadership in volunteering contexts."@en, "Compétences liées au travail en équipe et à l'exercice du leadership dans le cadre du bénévolat."@fr, "Habilidades relacionadas con el trabajo en equipo y el liderazgo en contextos de voluntariado."@es, "Habilidades relacionadas ao trabalho em equipe e à liderança em contextos de voluntariado."@pt ;
+    .
+
+    :CooperativeWork
+        a skos:Concept ;
+        skos:broader :TeamworkAndLeadership ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Ability to work cooperatively"@en, "Capacité à travailler en coopération"@fr, "Capacidad de trabajar en colaboración"@es, "Capacidade de trabalhar de forma colaborativa"@pt ;
+        skos:definition "Ability to collaborate and work effectively as part of a team."@en, "Capacité à collaborer et à travailler efficacement au sein d'une équipe."@fr, "Capacidad de colaborar y trabajar eficazmente como parte de un equipo."@es, "Capacidade de colaborar e trabalhar de forma eficaz como parte de uma equipe."@pt ;
+    .
+
+    :IndependentWork
+        a skos:Concept ;
+        skos:broader :TeamworkAndLeadership ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Ability to work independently"@en, "Capacité à travailler en autonomie"@fr, "Capacidad de trabajar de forma autónoma"@es, "Capacidade de trabalhar de forma independente"@pt ;
+        skos:definition "Ability to work autonomously and take initiative without close supervision."@en, "Capacité à travailler de manière autonome et à prendre des initiatives sans supervision étroite."@fr, "Capacidad de trabajar de forma autónoma y tomar la iniciativa sin supervisión directa."@es, "Capacidade de trabalhar com autonomia e tomar iniciativa sem supervisão direta."@pt ;
+    .
+
+    :LeadingSmallGroups
+        a skos:Concept ;
+        skos:broader :TeamworkAndLeadership ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Leading small groups or tasks"@en, "Encadrement de petits groupes ou de tâches"@fr, "Dirección de grupos pequeños o tareas"@es, "Liderança de pequenos grupos ou tarefas"@pt ;
+        skos:definition "Ability to lead small groups of people or manage specific tasks."@en, "Capacité à encadrer de petits groupes de personnes ou à gérer des tâches précises."@fr, "Capacidad de dirigir grupos pequeños de personas o gestionar tareas concretas."@es, "Capacidade de liderar pequenos grupos de pessoas ou gerenciar tarefas específicas."@pt ;
+    .
+
+    :ManagingTeamConflict
+        a skos:Concept ;
+        skos:broader :TeamworkAndLeadership ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Managing conflict within teams"@en, "Gestion des conflits au sein d'une équipe"@fr, "Gestión de conflictos dentro del equipo"@es, "Gestão de conflitos na equipe"@pt ;
+        skos:definition "Ability to identify and resolve conflicts within a team setting."@en, "Capacité à repérer et à résoudre les conflits au sein d'une équipe."@fr, "Capacidad de detectar y resolver conflictos dentro de un equipo."@es, "Capacidade de identificar e resolver conflitos dentro de uma equipe."@pt ;
+    .
+
+    :MentoringVolunteers
+        a skos:Concept ;
+        skos:broader :TeamworkAndLeadership ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Supporting or mentoring new volunteers"@en, "Accompagnement ou mentorat de nouveaux bénévoles"@fr, "Apoyo o mentoría a nuevos voluntarios"@es, "Apoio ou mentoria a novos voluntários"@pt ;
+        skos:definition "Ability to support, guide, and mentor new or less experienced volunteers."@en, "Capacité à soutenir, guider et accompagner les bénévoles nouveaux ou moins expérimentés."@fr, "Capacidad de apoyar, orientar y acompañar como mentor a voluntarios nuevos o con menos experiencia."@es, "Capacidade de apoiar, orientar e acompanhar como mentor voluntários novos ou menos experientes."@pt ;
+    .
+}

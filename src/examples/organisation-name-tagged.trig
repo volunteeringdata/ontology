@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2026 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+
+
+## Graph: fails OrganisationShape, as its name has a language tag, though names are plain strings
+<https://example.volunteeringdata.io/examples/organisation-name-tagged/0.1.0> {
+    <https://example.volunteeringdata.io/examples/organisation-name-tagged/0.1.0>
+        sh:shapesGraph <https://ns.volunteeringdata.io/shapes/0.1.0> .
+
+
+    ## Organisation
+    <https://example.org/organisation/green-hands>
+        a :Organisation ;
+        :organisationName "Green Hands"@en ;
+    .
+}

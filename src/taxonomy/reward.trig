@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos:            <http://www.w3.org/2004/02/skos/core#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Reward
+        a skos:Concept, owl:Class ;
+        rdfs:subClassOf skos:Concept ;
+        skos:topConceptOf :Taxonomy ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:prefLabel "Reward"@en, "Récompense"@fr, "Recompensa"@es, "Recompensa"@pt ;
+        skos:definition "Any reward related to volunteering activities."@en, "Toute récompense liée aux activités de bénévolat."@fr, "Cualquier recompensa relacionada con las actividades de voluntariado."@es, "Qualquer recompensa relacionada às atividades de voluntariado."@pt ;
+    .
+}

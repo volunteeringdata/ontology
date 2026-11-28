@@ -1,0 +1,474 @@
+# SPDX-License-Identifier: OGL-UK-3.0
+# SPDX-FileCopyrightText: 2025 Crown copyright
+
+## Namespaces
+prefix :                <https://ns.volunteeringdata.io/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix skos:            <http://www.w3.org/2004/02/skos/core#>
+
+
+## Graph
+<https://ns.volunteeringdata.io/0.1.0> {
+    ## Classes
+    :Cause
+        a skos:Concept, owl:Class ;
+        rdfs:subClassOf skos:Concept ;
+        skos:topConceptOf :Taxonomy ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:prefLabel "Cause"@en, "Cause"@fr, "Causa"@es, "Causa"@pt ;
+        skos:definition "Any charitable cause related to volunteering activities."@en, "Toute cause caritative liée à des activités de bénévolat."@fr, "Cualquier causa benéfica relacionada con actividades de voluntariado."@es, "Qualquer causa beneficente relacionada a atividades de voluntariado."@pt ;
+    .
+
+
+    ## Concepts
+    :AnimalWelfare
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Animal welfare"@en, "Bien-être animal"@fr, "Bienestar animal"@es, "Bem-estar animal"@pt ;
+        skos:altLabel "Wildlife"@en, "Pets"@en, "Creatures"@en, "Mammals"@en ;
+        skos:definition "Volunteering focused on the protection, care, and welfare of animals, including wildlife conservation, pet support, and creature advocacy."@en, "Bénévolat consacré à la protection, aux soins et au bien-être des animaux, notamment la préservation de la faune sauvage, l'aide aux animaux de compagnie et la défense des animaux."@fr, "Voluntariado centrado en la protección, el cuidado y el bienestar de los animales, incluida la conservación de la fauna silvestre, la atención a las mascotas y la defensa de los animales."@es, "Voluntariado voltado à proteção, ao cuidado e ao bem-estar dos animais, incluindo a conservação da fauna silvestre, o apoio a animais de estimação e a defesa dos animais."@pt ;
+    .
+
+    :AntiPoverty
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Anti-poverty"@en, "Lutte contre la pauvreté"@fr, "Lucha contra la pobreza"@es, "Combate à pobreza"@pt ;
+        skos:altLabel "Poverty Reduction"@en, "Tackling Poverty"@en ;
+        skos:definition "Volunteering activities aimed at reducing poverty, supporting low-income households, and promoting economic empowerment."@en, "Activités bénévoles visant à réduire la pauvreté, à soutenir les ménages à faibles revenus et à favoriser l'autonomie économique."@fr, "Actividades de voluntariado destinadas a reducir la pobreza, apoyar a los hogares con bajos ingresos y promover el empoderamiento económico."@es, "Atividades de voluntariado que buscam reduzir a pobreza, apoiar famílias de baixa renda e promover a autonomia econômica."@pt ;
+    .
+
+    :ArtsAndCulture
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Arts and culture"@en, "Arts et culture"@fr, "Arte y cultura"@es, "Arte e cultura"@pt ;
+        skos:altLabel "Culture"@en, "Society"@en, "Humanities"@en, "Music"@en, "Theatre"@en, "Dance"@en, "Graphic Arts"@en, "Crafts"@en ;
+        skos:definition "Volunteering in artistic and cultural domains including music, theatre, dance, visual arts, crafts, and heritage preservation."@en, "Bénévolat dans les domaines artistiques et culturels, dont la musique, le théâtre, la danse, les arts visuels, l'artisanat et la préservation du patrimoine."@fr, "Voluntariado en ámbitos artísticos y culturales, como la música, el teatro, la danza, las artes visuales, la artesanía y la preservación del patrimonio."@es, "Voluntariado nas áreas artística e cultural, como música, teatro, dança, artes visuais, artesanato e preservação do patrimônio."@pt ;
+    .
+
+    :Care
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Care"@en, "Aide et soins"@fr, "Cuidados"@es, "Cuidados"@pt ;
+        skos:altLabel "Care Services"@en, "Care Providers"@en, "Counselling Support"@en, "Addiction Support"@en, "Social Care"@en, "Carers"@en, "Caregivers"@en, "Guardians"@en, "Live in carers"@en, "Home Carers"@en ;
+        skos:definition "Volunteering providing care services, support to carers, counselling, and social care assistance."@en, "Bénévolat offrant des services de soins, un soutien aux aidants, un accompagnement psychologique et une aide dans le domaine de l'action sociale."@fr, "Voluntariado que presta servicios de cuidados, apoyo a las personas cuidadoras, orientación psicológica y asistencia en servicios sociales."@es, "Voluntariado que oferece serviços de cuidado, apoio a cuidadores, aconselhamento e assistência social."@pt ;
+    .
+
+    :CivilRights
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Civil rights"@en, "Droits civiques"@fr, "Derechos civiles"@es, "Direitos civis"@pt ;
+        skos:altLabel "Human Rights"@en, "Citizens Rights"@en, "Equality"@en, "Justice"@en ;
+        skos:definition "Volunteering promoting human rights, civil liberties, equality, justice, and citizen empowerment."@en, "Bénévolat en faveur des droits humains, des libertés civiles, de l'égalité, de la justice et de l'autonomisation des citoyens."@fr, "Voluntariado que promueve los derechos humanos, las libertades civiles, la igualdad, la justicia y el empoderamiento ciudadano."@es, "Voluntariado que promove os direitos humanos, as liberdades civis, a igualdade, a justiça e o empoderamento dos cidadãos."@pt ;
+    .
+
+    :Community
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Community"@en, "Communauté"@fr, "Comunidad"@es, "Comunidade"@pt ;
+        skos:altLabel "Community groups"@en, "Society"@en, "Local Public"@en ;
+        skos:definition "Volunteering supporting community development, local initiatives, and strengthening of community groups."@en, "Bénévolat en faveur du développement local, des initiatives de proximité et du renforcement des associations et collectifs locaux."@fr, "Voluntariado que apoya el desarrollo comunitario, las iniciativas locales y el fortalecimiento de los grupos comunitarios."@es, "Voluntariado que apoia o desenvolvimento comunitário, as iniciativas locais e o fortalecimento de grupos comunitários."@pt ;
+    .
+
+    :CrimeSafety
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Crime / safety"@en, "Criminalité / sécurité"@fr, "Delincuencia / seguridad"@es, "Criminalidade / segurança"@pt ;
+        skos:altLabel "Protection"@en, "Security"@en, "Offences"@en, "Wrongdoing"@en ;
+        skos:definition "Volunteering supporting crime prevention, public safety, victim support, and protection services."@en, "Bénévolat en faveur de la prévention de la délinquance, de la sécurité publique, de l'aide aux victimes et des services de protection."@fr, "Voluntariado que apoya la prevención del delito, la seguridad pública, la atención a las víctimas y los servicios de protección."@es, "Voluntariado que apoia a prevenção da criminalidade, a segurança pública, o apoio às vítimas e os serviços de proteção."@pt ;
+    .
+
+    :CrimeExOffenders
+        a skos:Concept ;
+        skos:broader :CrimeSafety ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Crime & ex-offenders"@en, "Délinquance et anciens détenus"@fr, "Delincuencia y exreclusos"@es, "Criminalidade e egressos do sistema prisional"@pt ;
+        skos:altLabel "Criminal Justice System"@en, "Prisons"@en ;
+        skos:definition "Volunteering supporting offenders, ex-offenders, rehabilitation programmes, and the criminal justice system."@en, "Bénévolat auprès des auteurs d'infractions et des anciens détenus, en faveur des programmes de réinsertion et du système de justice pénale."@fr, "Voluntariado que apoya a personas infractoras y exreclusas, los programas de reinserción y el sistema de justicia penal."@es, "Voluntariado que apoia pessoas em conflito com a lei e egressos do sistema prisional, programas de ressocialização e o sistema de justiça criminal."@pt ;
+    .
+
+    :DevelopmentEmergencyRelief
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Development & emergency relief"@en, "Développement et aide d'urgence"@fr, "Desarrollo y ayuda de emergencia"@es, "Desenvolvimento e ajuda emergencial"@pt ;
+        skos:altLabel "Disaster emergency relief"@en, "Emergency Services"@en, "Emergency Support"@en, "Rescue Services"@en, "Responders"@en, "Natural Disasters"@en, "Urgent problem"@en, "Accidents"@en, "Tragedy"@en, "Crisis"@en ;
+        skos:definition "Volunteering in emergency response, disaster relief, humanitarian aid, and crisis management."@en, "Bénévolat dans l'intervention d'urgence, les secours en cas de catastrophe, l'aide humanitaire et la gestion de crise."@fr, "Voluntariado en la respuesta a emergencias, la ayuda en caso de desastre, la ayuda humanitaria y la gestión de crisis."@es, "Voluntariado em resposta a emergências, socorro em desastres, ajuda humanitária e gestão de crises."@pt ;
+    .
+
+    :Disability
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Disability"@en, "Handicap"@fr, "Discapacidad"@es, "Deficiência"@pt ;
+        skos:altLabel "Disabled People"@en, "Disabled Groups"@en, "Impairment"@en ;
+        skos:definition "Volunteering supporting people with disabilities, accessibility advocacy, and disability services."@en, "Bénévolat en faveur des personnes en situation de handicap, de la défense de l'accessibilité et des services dédiés au handicap."@fr, "Voluntariado que apoya a las personas con discapacidad, la defensa de la accesibilidad y los servicios de atención a la discapacidad."@es, "Voluntariado que apoia pessoas com deficiência, a defesa da acessibilidade e os serviços voltados à deficiência."@pt ;
+    .
+
+    :EducationLanguages
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Education & languages"@en, "Éducation et langues"@fr, "Educación e idiomas"@es, "Educação e idiomas"@pt ;
+        skos:altLabel "Schooling"@en, "Further Education"@en, "Tongues"@en, "Dialects"@en ;
+        skos:definition "Volunteering in education programmes, language support, literacy, and educational development."@en, "Bénévolat dans les programmes éducatifs, le soutien linguistique, l'alphabétisation et le développement de l'éducation."@fr, "Voluntariado en programas educativos, apoyo lingüístico, alfabetización y desarrollo educativo."@es, "Voluntariado em programas educacionais, apoio linguístico, alfabetização e desenvolvimento educacional."@pt ;
+    .
+
+    :Environment
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Environment"@en, "Environnement"@fr, "Medio ambiente"@es, "Meio ambiente"@pt ;
+        skos:altLabel "Natural World"@en, "Surroundings"@en, "Nature"@en, "Planet"@en, "Conservation"@en, "Natural Environment"@en, "Ecosystem"@en, "Climate Change"@en, "Atmosphere"@en, "Clean"@en, "Sustainability"@en ;
+        skos:definition "Volunteering addressing environmental conservation, climate change, sustainability, and natural resource protection."@en, "Bénévolat consacré à la protection de l'environnement, à la lutte contre le changement climatique, au développement durable et à la préservation des ressources naturelles."@fr, "Voluntariado dedicado a la conservación del medio ambiente, el cambio climático, la sostenibilidad y la protección de los recursos naturales."@es, "Voluntariado dedicado à conservação ambiental, às mudanças climáticas, à sustentabilidade e à proteção dos recursos naturais."@pt ;
+    .
+
+    :EthnicMinorities
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Ethnic minorities"@en, "Minorités ethniques"@fr, "Minorías étnicas"@es, "Minorias étnicas"@pt ;
+        skos:altLabel "Ethnic Groups"@en, "Ethnic Communities"@en, "Racial Minorities"@en, "Racial Groups"@en ;
+        skos:definition "Volunteering supporting ethnic minority groups, racial equality, and cultural integration."@en, "Bénévolat en faveur des minorités ethniques, de l'égalité raciale et de l'intégration culturelle."@fr, "Voluntariado que apoya a las minorías étnicas, la igualdad racial y la integración cultural."@es, "Voluntariado que apoia minorias étnicas, a igualdade racial e a integração cultural."@pt ;
+    .
+
+    :Families
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Families"@en, "Familles"@fr, "Familias"@es, "Famílias"@pt ;
+        skos:altLabel "Relatives"@en, "Households"@en, "Family Members"@en, "Loved Ones"@en ;
+        skos:definition "Volunteering supporting families, household welfare, and family services."@en, "Bénévolat en faveur des familles, du bien-être des foyers et des services aux familles."@fr, "Voluntariado que apoya a las familias, el bienestar de los hogares y los servicios familiares."@es, "Voluntariado que apoia as famílias, o bem-estar dos lares e os serviços voltados à família."@pt ;
+    .
+
+    :GenderSexuality
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Gender / sexuality"@en, "Genre / sexualité"@fr, "Género / sexualidad"@es, "Gênero / sexualidade"@pt ;
+        skos:altLabel "Gender Identity"@en, "Sexual Identity"@en, "Sexual Orientation"@en ;
+        skos:definition "Volunteering supporting gender identity, sexual orientation equality, and LGBTIQ+ advocacy."@en, "Bénévolat en faveur de la reconnaissance de l'identité de genre, de l'égalité quelle que soit l'orientation sexuelle et de la défense des personnes LGBTIQ+."@fr, "Voluntariado que apoya la identidad de género, la igualdad por orientación sexual y la defensa de los derechos LGBTIQ+."@es, "Voluntariado que apoia a identidade de gênero, a igualdade de orientação sexual e a defesa dos direitos LGBTIQ+."@pt ;
+    .
+
+    :GeneralPublic
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "General public"@en, "Grand public"@fr, "Público en general"@es, "Público em geral"@pt ;
+        skos:altLabel "People"@en, "General Population"@en, "Local Community"@en ;
+        skos:definition "Volunteering serving the general public and broader populations."@en, "Bénévolat au service du grand public et de l'ensemble de la population."@fr, "Voluntariado al servicio del público en general y de la población en su conjunto."@es, "Voluntariado a serviço do público em geral e da população como um todo."@pt ;
+    .
+
+    :Health
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Health"@en, "Santé"@fr, "Salud"@es, "Saúde"@pt ;
+        skos:altLabel "Wellbeing"@en, "Wellness"@en, "Public Health"@en, "Hospital"@en, "Health Service"@en, "Health Providers"@en ;
+        skos:definition "Volunteering in healthcare, health promotion, public health, and wellness services."@en, "Bénévolat dans les soins de santé, la promotion de la santé, la santé publique et les services de bien-être."@fr, "Voluntariado en la atención sanitaria, la promoción de la salud, la salud pública y los servicios de bienestar."@es, "Voluntariado na assistência à saúde, na promoção da saúde, na saúde pública e em serviços de bem-estar."@pt ;
+    .
+
+    :Heritage
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Heritage"@en, "Patrimoine"@fr, "Patrimonio"@es, "Patrimônio"@pt ;
+        skos:altLabel "Exhibitions"@en, "Galleries"@en, "History"@en, "Institutions"@en, "Museums"@en ;
+        skos:definition "Volunteering in heritage preservation, museums, galleries, historical institutions, and cultural conservation."@en, "Bénévolat dans la préservation du patrimoine, les musées, les galeries, les institutions historiques et la conservation culturelle."@fr, "Voluntariado en la preservación del patrimonio, museos, galerías, instituciones históricas y conservación cultural."@es, "Voluntariado na preservação do patrimônio, em museus, galerias e instituições históricas e na conservação cultural."@pt ;
+    .
+
+    :Housing
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Housing"@en, "Logement"@fr, "Vivienda"@es, "Moradia"@pt ;
+        skos:altLabel "Housing Associations"@en, "Sheltered Housing"@en, "Accommodation"@en, "Displacement"@en, "Homeless People"@en ;
+        skos:definition "Volunteering supporting housing provision, homelessness prevention, and accommodation services."@en, "Bénévolat en faveur de l'accès au logement, de la prévention du sans-abrisme et des services d'hébergement."@fr, "Voluntariado que apoya el acceso a la vivienda, la prevención del sinhogarismo y los servicios de alojamiento."@es, "Voluntariado que apoia o acesso à moradia, a prevenção da situação de rua e os serviços de acolhimento."@pt ;
+    .
+
+    :Illness
+        a skos:Concept ;
+        skos:broader :Health ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Illness"@en, "Maladie"@fr, "Enfermedad"@es, "Doença"@pt ;
+        skos:altLabel "Patients"@en, "Sick People"@en, "Sufferers"@en, "People with Ill Health"@en ;
+        skos:definition "Volunteering supporting people with illnesses, patient care, and health condition management."@en, "Bénévolat auprès des personnes malades, dans l'accompagnement des patients et la prise en charge des problèmes de santé."@fr, "Voluntariado que apoya a las personas enfermas, la atención a los pacientes y el manejo de las afecciones de salud."@es, "Voluntariado que apoia pessoas doentes, o cuidado de pacientes e o manejo de condições de saúde."@pt ;
+    .
+
+    :InCare
+        a skos:Concept ;
+        skos:broader :Care ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "In care"@en, "Personnes prises en charge"@fr, "Personas bajo tutela o acogida"@es, "Pessoas em acolhimento"@pt ;
+        skos:altLabel "Care Homes"@en, "Hospitalised"@en, "Foster Care"@en, "Existing"@en, "Children Social Care"@en, "Leaving Care"@en ;
+        skos:definition "Volunteering in care institutions, care homes, foster care, and supporting those in state care."@en, "Bénévolat dans les établissements de soins et d'hébergement, les familles d'accueil et auprès des personnes prises en charge par l'État."@fr, "Voluntariado en instituciones de cuidado, residencias y acogimiento familiar, y apoyo a las personas bajo la tutela del Estado."@es, "Voluntariado em instituições de cuidado, casas de repouso e famílias acolhedoras, e no apoio a pessoas sob a tutela do Estado."@pt ;
+    .
+
+    :LearningDisabilities
+        a skos:Concept ;
+        skos:broader :Disability ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Learning disabilities"@en, "Troubles de l'apprentissage"@fr, "Trastornos del aprendizaje"@es, "Transtornos de aprendizagem"@pt ;
+        skos:altLabel "Learning Difficulties"@en, "Learning Impairment"@en ;
+        skos:definition "Volunteering supporting people with learning disabilities and learning difficulties."@en, "Bénévolat en faveur des personnes ayant une déficience intellectuelle ou des troubles de l'apprentissage."@fr, "Voluntariado que apoya a las personas con discapacidad intelectual o trastornos del aprendizaje."@es, "Voluntariado que apoia pessoas com deficiência intelectual ou transtornos de aprendizagem."@pt ;
+    .
+
+    :LGBT
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "LGBT"@en, "LGBT"@fr, "LGBT"@es, "LGBT"@pt ;
+        skos:altLabel "Lesbian"@en, "Gay"@en, "Bisexual"@en, "Transgender"@en, "LGBT Community"@en, "LGBTQ"@en ;
+        skos:definition "Volunteering supporting lesbian, gay, bisexual, and transgender communities and LGBTQ+ rights."@en, "Bénévolat en faveur des communautés lesbiennes, gays, bisexuelles et transgenres et des droits des personnes LGBTQ+."@fr, "Voluntariado que apoya a las comunidades lesbianas, gais, bisexuales y transgénero y los derechos LGBTQ+."@es, "Voluntariado que apoia as comunidades lésbicas, gays, bissexuais e transgênero e os direitos LGBTQ+."@pt ;
+    .
+
+    :LiteracyNeeds
+        a skos:Concept ;
+        skos:broader :EducationLanguages ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Literacy needs"@en, "Lutte contre l'illettrisme"@fr, "Necesidades de alfabetización"@es, "Necessidades de alfabetização"@pt ;
+        skos:altLabel "Literacy Skills"@en, "Literacy Difficulties"@en, "Literacy Support"@en, "Learning"@en, "Training"@en, "Reading"@en, "Writing"@en ;
+        skos:definition "Volunteering addressing literacy support, reading and writing development, and literacy skills training."@en, "Bénévolat consacré à l'aide à la lecture et à l'écriture, au développement de ces compétences et à la formation aux savoirs de base."@fr, "Voluntariado dedicado al apoyo a la alfabetización, el desarrollo de la lectura y la escritura, y la formación en competencias lectoras."@es, "Voluntariado dedicado ao apoio à alfabetização, ao desenvolvimento da leitura e da escrita e à formação em habilidades de letramento."@pt ;
+    .
+
+    :LocalAuthority
+        a skos:Concept ;
+        skos:broader :Community ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Local authority"@en, "Collectivité locale"@fr, "Administración local"@es, "Poder público local"@pt ;
+        skos:altLabel "Local Council"@en, "Local Government"@en, "Council Office"@en, "Town Council"@en ;
+        skos:definition "Volunteering with local government, councils, and local authority services."@en, "Bénévolat auprès des collectivités territoriales, des conseils municipaux et des services publics locaux."@fr, "Voluntariado con la administración local, los ayuntamientos y los servicios municipales."@es, "Voluntariado junto a governos locais, prefeituras e serviços públicos municipais."@pt ;
+    .
+
+    :LocalCommunity
+        a skos:Concept ;
+        skos:broader :Community ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Local community"@en, "Communauté locale"@fr, "Comunidad local"@es, "Comunidade local"@pt ;
+        skos:altLabel "Neighbourhood"@en, "Community Centres"@en, "Local Population"@en, "Village"@en ;
+        skos:definition "Volunteering supporting local community development, neighbourhood initiatives, and village services."@en, "Bénévolat en faveur du développement local, des initiatives de quartier et des services de proximité dans les villages."@fr, "Voluntariado que apoya el desarrollo de la comunidad local, las iniciativas vecinales y los servicios en los pueblos."@es, "Voluntariado que apoia o desenvolvimento da comunidade local, as iniciativas de bairro e os serviços em pequenas localidades."@pt ;
+    .
+
+    :LoneParents
+        a skos:Concept ;
+        skos:broader :Families ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Lone parents"@en, "Parents isolés"@fr, "Familias monoparentales"@es, "Mães e pais solo"@pt ;
+        skos:altLabel "Single Parents"@en, "Single Mothers"@en, "Single Fathers"@en, "One Parent Families"@en, "Single Parent Families"@en ;
+        skos:definition "Volunteering supporting single parents, lone parent families, and associated support services."@en, "Bénévolat en faveur des parents isolés, des familles monoparentales et des services d'accompagnement qui leur sont dédiés."@fr, "Voluntariado que apoya a madres y padres solos, a las familias monoparentales y los servicios de apoyo asociados."@es, "Voluntariado que apoia mães e pais solo, famílias monoparentais e os serviços de apoio voltados a elas."@pt ;
+    .
+
+    :LowIncomeHouseholds
+        a skos:Concept ;
+        skos:broader :AntiPoverty ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Low-income households"@en, "Ménages à faibles revenus"@fr, "Hogares con bajos ingresos"@es, "Famílias de baixa renda"@pt ;
+        skos:altLabel "Family Poverty"@en, "Child Poverty"@en, "Low Earnings"@en ;
+        skos:definition "Volunteering addressing low income household support, family poverty, and child poverty reduction."@en, "Bénévolat en faveur des ménages à faibles revenus et de la lutte contre la pauvreté des familles et des enfants."@fr, "Voluntariado dedicado al apoyo a los hogares con bajos ingresos y a la reducción de la pobreza familiar e infantil."@es, "Voluntariado dedicado ao apoio a famílias de baixa renda e à redução da pobreza familiar e infantil."@pt ;
+    .
+
+    :MensGroups
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Men's groups"@en, "Groupes d'hommes"@fr, "Grupos de hombres"@es, "Grupos de homens"@pt ;
+        skos:altLabel "Mens Support Groups"@en, "Male Peer Support"@en, "Male Groups"@en ;
+        skos:definition "Volunteering in men's groups, male peer support, and male-focused community services."@en, "Bénévolat au sein de groupes d'hommes, dans le soutien entre hommes et les services de proximité destinés aux hommes."@fr, "Voluntariado en grupos de hombres, apoyo entre hombres y servicios comunitarios dirigidos a hombres."@es, "Voluntariado em grupos de homens, apoio entre homens e serviços comunitários voltados aos homens."@pt ;
+    .
+
+    :MentalHealth
+        a skos:Concept ;
+        skos:broader :Health ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Mental health"@en, "Santé mentale"@fr, "Salud mental"@es, "Saúde mental"@pt ;
+        skos:altLabel "Mental Wellbeing"@en, "Emotional Health"@en, "Psychological Health"@en, "Behavioral Health"@en ;
+        skos:definition "Volunteering in mental health support, mental wellbeing, and psychological health services."@en, "Bénévolat dans le soutien en santé mentale, le bien-être psychique et les services de santé psychologique."@fr, "Voluntariado en el apoyo a la salud mental, el bienestar emocional y los servicios de salud psicológica."@es, "Voluntariado no apoio à saúde mental, ao bem-estar psicológico e em serviços de saúde psicológica."@pt ;
+    .
+
+    :OffendersAndExOffenders
+        a skos:Concept ;
+        skos:broader :CrimeExOffenders ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Offenders and ex-offenders"@en, "Auteurs d'infractions et anciens détenus"@fr, "Personas infractoras y exreclusas"@es, "Pessoas em conflito com a lei e egressos"@pt ;
+        skos:altLabel "Prisoners"@en, "Former Offenders"@en, "Offender Rehabilitation"@en, "Criminals"@en ;
+        skos:definition "Volunteering with offenders, ex-offenders, prisoners, and offender rehabilitation programmes."@en, "Bénévolat auprès des auteurs d'infractions, des anciens détenus et des personnes incarcérées, ainsi que dans les programmes de réinsertion."@fr, "Voluntariado con personas infractoras, exreclusas y presas, y en programas de reinserción."@es, "Voluntariado com pessoas em conflito com a lei, egressos do sistema prisional e pessoas privadas de liberdade, e em programas de ressocialização."@pt ;
+    .
+
+    :OlderPeople
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Older people"@en, "Personnes âgées"@fr, "Personas mayores"@es, "Pessoas idosas"@pt ;
+        skos:altLabel "Ageing"@en, "Senior Citizens"@en, "Pensioners"@en, "Old Adults"@en, "Old People"@en, "Elderly"@en, "Old"@en, "Seniors"@en ;
+        skos:definition "Volunteering supporting elderly and older people, senior citizens, and age-related services."@en, "Bénévolat en faveur des personnes âgées et des seniors, et des services liés au vieillissement."@fr, "Voluntariado que apoya a las personas mayores y los servicios relacionados con el envejecimiento."@es, "Voluntariado que apoia pessoas idosas, a terceira idade e serviços relacionados ao envelhecimento."@pt ;
+    .
+
+    :OverseasAidDevelopingWorld
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Overseas aid / developing world"@en, "Aide internationale / pays en développement"@fr, "Ayuda exterior / países en desarrollo"@es, "Ajuda internacional / países em desenvolvimento"@pt ;
+        skos:altLabel "Foreign Aid"@en, "International Aid"@en, "Developing Nations"@en, "Developing Economies"@en ;
+        skos:definition "Volunteering in international development, overseas aid, and support to developing nations."@en, "Bénévolat dans le développement international, l'aide à l'étranger et le soutien aux pays en développement."@fr, "Voluntariado en cooperación internacional, ayuda exterior y apoyo a los países en desarrollo."@es, "Voluntariado em cooperação internacional, ajuda internacional e apoio a países em desenvolvimento."@pt ;
+    .
+
+    :Parents
+        a skos:Concept ;
+        skos:broader :Families ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Parents"@en, "Parents"@fr, "Madres y padres"@es, "Mães e pais"@pt ;
+        skos:altLabel "Mothers"@en, "Fathers"@en, "Grandparents"@en, "Foster Parents"@en, "Adoptive Parents"@en ;
+        skos:definition "Volunteering supporting parents, parenting support services, and parental care roles."@en, "Bénévolat en faveur des parents, des services de soutien à la parentalité et des rôles parentaux."@fr, "Voluntariado que apoya a madres y padres, los servicios de apoyo a la crianza y las funciones parentales."@es, "Voluntariado que apoia mães e pais, serviços de apoio à parentalidade e os papéis parentais."@pt ;
+    .
+
+    :PhysicalDisability
+        a skos:Concept ;
+        skos:broader :Disability ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Physical disability"@en, "Handicap physique"@fr, "Discapacidad física"@es, "Deficiência física"@pt ;
+        skos:altLabel "Physical Impairment"@en ;
+        skos:definition "Volunteering supporting people with physical disabilities and physical impairments."@en, "Bénévolat en faveur des personnes en situation de handicap physique ou ayant une déficience motrice."@fr, "Voluntariado que apoya a las personas con discapacidad física o deficiencias físicas."@es, "Voluntariado que apoia pessoas com deficiência física ou limitações físicas."@pt ;
+    .
+
+    :RefugeesAsylumSeekers
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Refugees / asylum seekers"@en, "Réfugiés / demandeurs d'asile"@fr, "Refugiados / solicitantes de asilo"@es, "Refugiados / solicitantes de refúgio"@pt ;
+        skos:altLabel "Evacuees"@en, "Displaced People"@en, "Migrants"@en ;
+        skos:definition "Volunteering supporting refugees, asylum seekers, displaced people, and migrants."@en, "Bénévolat en faveur des réfugiés, des demandeurs d'asile, des personnes déplacées et des migrants."@fr, "Voluntariado que apoya a las personas refugiadas, solicitantes de asilo, desplazadas y migrantes."@es, "Voluntariado que apoia refugiados, solicitantes de refúgio, pessoas deslocadas e migrantes."@pt ;
+    .
+
+    :ReligionFaith
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Religion & faith"@en, "Religion et foi"@fr, "Religión y fe"@es, "Religião e fé"@pt ;
+        skos:altLabel "Belief"@en, "Churches"@en, "Religious"@en, "Ideology"@en ;
+        skos:definition "Volunteering in religious and faith-based organizations and spiritual community services."@en, "Bénévolat au sein d'organisations religieuses ou confessionnelles et de services communautaires à vocation spirituelle."@fr, "Voluntariado en organizaciones religiosas y confesionales y en servicios comunitarios de carácter espiritual."@es, "Voluntariado em organizações religiosas e baseadas na fé e em serviços comunitários de caráter espiritual."@pt ;
+    .
+
+    :ResidentsDisadvantagedNeighbourhoods
+        a skos:Concept ;
+        skos:broader :LocalCommunity ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Residents of disadvantaged neighbourhoods"@en, "Habitants des quartiers défavorisés"@fr, "Residentes de barrios desfavorecidos"@es, "Moradores de bairros desfavorecidos"@pt ;
+        skos:altLabel "Vulnerable groups"@en, "Local Poverty"@en, "Deprived Areas"@en, "Deprived Populations"@en ;
+        skos:definition "Volunteering supporting residents of disadvantaged neighbourhoods and deprived communities."@en, "Bénévolat en faveur des habitants des quartiers défavorisés et des populations en situation de précarité."@fr, "Voluntariado que apoya a los residentes de barrios desfavorecidos y comunidades vulnerables."@es, "Voluntariado que apoia moradores de bairros desfavorecidos e comunidades carentes."@pt ;
+    .
+
+    :SensoryImpairment
+        a skos:Concept ;
+        skos:broader :Disability ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Sensory impairment"@en, "Déficience sensorielle"@fr, "Discapacidad sensorial"@es, "Deficiência sensorial"@pt ;
+        skos:altLabel "Hearing Impairment"@en, "Visual Impairment"@en, "Blind and Partially Sighted"@en ;
+        skos:definition "Volunteering supporting people with sensory impairments, hearing loss, visual impairment, and blindness."@en, "Bénévolat en faveur des personnes ayant une déficience sensorielle, une perte auditive, une déficience visuelle ou une cécité."@fr, "Voluntariado que apoya a las personas con discapacidad sensorial, pérdida auditiva, discapacidad visual o ceguera."@es, "Voluntariado que apoia pessoas com deficiência sensorial, perda auditiva, deficiência visual ou cegueira."@pt ;
+    .
+
+    :SportOutdoorActivities
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Sport & outdoor activities"@en, "Sport et activités de plein air"@fr, "Deporte y actividades al aire libre"@es, "Esporte e atividades ao ar livre"@pt ;
+        skos:altLabel "Sports Clubs"@en, "Outdoor experiences"@en, "Recreation"@en ;
+        skos:definition "Volunteering in sports, recreational activities, outdoor experiences, and physical activity promotion."@en, "Bénévolat dans le sport, les loisirs, les activités de plein air et la promotion de l'activité physique."@fr, "Voluntariado en el deporte, las actividades recreativas, las experiencias al aire libre y la promoción de la actividad física."@es, "Voluntariado em esportes, atividades recreativas, experiências ao ar livre e promoção da atividade física."@pt ;
+    .
+
+    :SubstanceAbuse
+        a skos:Concept ;
+        skos:broader :Health ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Substance abuse"@en, "Addictions"@fr, "Abuso de sustancias"@es, "Abuso de substâncias"@pt ;
+        skos:altLabel "Addiction"@en, "Drug Dependency"@en, "Drugs"@en, "Alcohol Dependency"@en, "Alcohol Issues"@en ;
+        skos:definition "Volunteering in addiction support, substance abuse prevention, and recovery services."@en, "Bénévolat dans l'accompagnement des personnes dépendantes, la prévention des conduites addictives et les services d'aide au rétablissement."@fr, "Voluntariado en el apoyo a personas con adicciones, la prevención del abuso de sustancias y los servicios de recuperación."@es, "Voluntariado no apoio a pessoas com dependência química, na prevenção do abuso de substâncias e em serviços de recuperação."@pt ;
+    .
+
+    :Unemployment
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Unemployment"@en, "Chômage"@fr, "Desempleo"@es, "Desemprego"@pt ;
+        skos:altLabel "Job Loss"@en, "Redundancy"@en, "Unemployed People"@en, "Joblessness"@en, "Tackling Unemployment"@en, "Nonemployment"@en, "Unemployed"@en, "Jobless"@en, "Out of work"@en, "Unwaged"@en, "Without Work"@en ;
+        skos:definition "Volunteering supporting unemployed people, job training, employment support, and livelihood development."@en, "Bénévolat en faveur des demandeurs d'emploi, de la formation professionnelle, de l'aide au retour à l'emploi et du développement des moyens de subsistance."@fr, "Voluntariado que apoya a las personas desempleadas, la formación para el empleo, la inserción laboral y el desarrollo de medios de vida."@es, "Voluntariado que apoia pessoas desempregadas, a qualificação profissional, a inserção no mercado de trabalho e a geração de renda."@pt ;
+    .
+
+    :VictimsOfCrime
+        a skos:Concept ;
+        skos:broader :CrimeSafety ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Victims of crime"@en, "Victimes d'infractions"@fr, "Víctimas de delitos"@es, "Vítimas de crimes"@pt ;
+        skos:altLabel "Victim Support"@en, "Victim Counselling"@en, "Witness Support"@en, "Survivors"@en ;
+        skos:definition "Volunteering supporting crime victims, victim advocacy, witness support, and survivor services."@en, "Bénévolat en faveur des victimes d'infractions, de la défense de leurs droits, du soutien aux témoins et des services d'aide aux survivants."@fr, "Voluntariado que apoya a las víctimas de delitos, la defensa de sus derechos, el apoyo a testigos y los servicios para supervivientes."@es, "Voluntariado que apoia vítimas de crimes, a defesa de seus direitos, o apoio a testemunhas e os serviços para sobreviventes."@pt ;
+    .
+
+    :WomensGroups
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Women's groups"@en, "Groupes de femmes"@fr, "Grupos de mujeres"@es, "Grupos de mulheres"@pt ;
+        skos:altLabel "Womens Support Groups"@en, "Female Peer Support"@en, "Female Groups"@en ;
+        skos:definition "Volunteering in women's groups, female peer support, and women-focused community services."@en, "Bénévolat au sein de groupes de femmes, dans le soutien entre femmes et les services de proximité destinés aux femmes."@fr, "Voluntariado en grupos de mujeres, apoyo entre mujeres y servicios comunitarios dirigidos a mujeres."@es, "Voluntariado em grupos de mulheres, apoio entre mulheres e serviços comunitários voltados às mulheres."@pt ;
+    .
+
+    :YouthAndChildren
+        a skos:Concept ;
+        skos:broader :Cause ;
+        rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
+        skos:inScheme :Taxonomy ;
+        skos:prefLabel "Youth & children"@en, "Jeunesse et enfance"@fr, "Juventud e infancia"@es, "Juventude e infância"@pt ;
+        skos:altLabel "Young People and Kids"@en, "Young folks & kids"@en, "Children"@en, "Babies"@en, "Toddlers"@en, "Minors"@en, "Kids"@en, "Infants"@en, "Young People"@en, "Teenagers"@en, "Young Adults"@en, "Youths"@en, "Younger Generation"@en ;
+        skos:definition "Volunteering supporting youth development, children's welfare, and young people's services."@en, "Bénévolat en faveur de l'épanouissement des jeunes, du bien-être des enfants et des services destinés à la jeunesse."@fr, "Voluntariado que apoya el desarrollo de los jóvenes, el bienestar infantil y los servicios para la juventud."@es, "Voluntariado que apoia o desenvolvimento dos jovens, o bem-estar infantil e os serviços voltados à juventude."@pt ;
+    .
+}
