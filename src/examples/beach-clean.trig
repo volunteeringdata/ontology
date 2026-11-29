@@ -68,7 +68,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     <https://example.org/location/portobello-beach>
         a :Location ;
         :locationName "Portobello beach" ;
-        :locationAddress "Portobello Promenade, Edinburgh EH15 2DX"@en ;
+        :locationAddress "Portobello Promenade, Edinburgh EH15 2DX" ;
         :locationLatitude 5.59536E1 ;
         :locationLongitude -3.1065E0 ;
         :locationSession <https://example.org/activity/beach-clean/saturday> ;

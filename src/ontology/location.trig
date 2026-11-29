@@ -29,7 +29,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:subPropertyOf :address ;
         rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
         rdfs:domain :Location ;
-        rdfs:range rdf:langString ;
+        rdfs:range xsd:string ;
         rdfs:label "location address"@en, "adresse du lieu"@fr, "dirección de la ubicación"@es, "endereço do local"@pt ;
         rdfs:comment "The postal address of a location."@en, "L'adresse postale d'un lieu."@fr, "La dirección postal de una ubicación."@es, "O endereço postal de um local."@pt ;
     .

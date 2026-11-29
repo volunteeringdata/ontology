@@ -55,7 +55,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     :address
         a owl:DatatypeProperty ;
         rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
-        rdfs:range rdf:langString ;
+        rdfs:range xsd:string ;
         rdfs:label "address"@en, "adresse"@fr, "dirección"@es, "endereço"@pt ;
         rdfs:comment "The postal address of a place."@en, "L'adresse postale d'un lieu."@fr, "La dirección postal de un lugar."@es, "O endereço postal de um lugar."@pt ;
     .

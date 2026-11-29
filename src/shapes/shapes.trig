@@ -165,7 +165,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         sh:property [
             sh:path volunteering:locationAddress ;
             sh:name "address"@en, "adresse"@fr, "dirección"@es, "endereço"@pt ;
-            sh:datatype rdf:langString ;
+            sh:datatype xsd:string ;
         ], [
             sh:path volunteering:locationGeometry ;
             sh:name "geometry"@en, "géométrie"@fr, "geometría"@es, "geometria"@pt ;
