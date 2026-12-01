@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Crown copyright
 
 ## Namespaces
-prefix :                <https://ns.volunteeringdata.io/shapes/>
+prefix :                <https://shapes.volunteeringdata.io/>
 prefix dc:              <http://purl.org/dc/terms/>
 prefix foaf:            <http://xmlns.com/foaf/0.1/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
@@ -15,15 +15,15 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.volunteeringdata.io/shapes/0.1.0> {
+<https://shapes.volunteeringdata.io/0.1.0> {
     ## Ontology
-    <https://ns.volunteeringdata.io/shapes/>
+    <https://shapes.volunteeringdata.io/>
         a owl:Ontology ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         rdfs:seeAlso <https://standard.volunteeringdata.io/ontology> ;
         owl:imports <https://ns.volunteeringdata.io/0.1.0> ;
         owl:versionInfo "0.1.0" ;
-        owl:versionIRI <https://ns.volunteeringdata.io/shapes/0.1.0> ;
+        owl:versionIRI <https://shapes.volunteeringdata.io/0.1.0> ;
         dc:title "Volunteering and Social Action Shapes"@en, "Formes du bénévolat et de l'action sociale"@fr, "Formas del voluntariado y la acción social"@es, "Formas do voluntariado e da ação social"@pt ;
         dc:description "SHACL shapes that check data described with the Volunteering and Social Action Ontology."@en, "Des formes SHACL qui vérifient les données décrites avec l'ontologie du bénévolat et de l'action sociale."@fr, "Formas SHACL que comprueban los datos descritos con la ontología del voluntariado y la acción social."@es, "Formas SHACL que verificam os dados descritos com a ontologia do voluntariado e da ação social."@pt ;
         dc:creator [ foaf:name "Matthieu Bosquet" ] ;
@@ -36,14 +36,14 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/POR> ;
         dc:license <https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/> ;
         vann:preferredNamespacePrefix "volunteering-shapes" ;
-        vann:preferredNamespaceUri "https://ns.volunteeringdata.io/shapes/"^^xsd:anyURI ;
+        vann:preferredNamespaceUri "https://shapes.volunteeringdata.io/"^^xsd:anyURI ;
     .
 
 
     ## Shapes
     :AccessibilityShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Accessibility ;
         sh:targetSubjectsOf volunteering:accessibilityRole ;
         rdfs:label "Accessibility shape"@en, "Forme d'information d'accessibilité"@fr, "Forma de información de accesibilidad"@es, "Forma de informação de acessibilidade"@pt ;
@@ -57,7 +57,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :ActivityShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Activity ;
         sh:targetSubjectsOf
             volunteering:activityDescription,
@@ -112,7 +112,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :CauseShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Cause ;
         sh:targetSubjectsOf volunteering:causeOrganisation ;
         rdfs:label "Cause shape"@en, "Forme de cause"@fr, "Forma de causa"@es, "Forma de causa"@pt ;
@@ -126,7 +126,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :CharityRegistrationShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:CharityRegistration ;
         sh:targetSubjectsOf
             volunteering:charityRegistrationOrganisation,
@@ -151,7 +151,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :LocationShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Location ;
         sh:targetSubjectsOf
             volunteering:locationAddress,
@@ -191,7 +191,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :OrganisationShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Organisation ;
         sh:targetSubjectsOf
             volunteering:organisationActivity,
@@ -236,7 +236,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :RequirementShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Requirement ;
         sh:targetSubjectsOf volunteering:requirementRole ;
         rdfs:label "Requirement shape"@en, "Forme d'exigence"@fr, "Forma de requisito"@es, "Forma de requisito"@pt ;
@@ -250,7 +250,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :RewardShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Reward ;
         sh:targetSubjectsOf volunteering:rewardRole ;
         rdfs:label "Reward shape"@en, "Forme de récompense"@fr, "Forma de recompensa"@es, "Forma de recompensa"@pt ;
@@ -264,7 +264,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :RoleShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Role ;
         sh:targetSubjectsOf
             volunteering:roleAccessibility,
@@ -336,7 +336,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :SessionShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Session ;
         sh:targetSubjectsOf
             volunteering:sessionActivity,
@@ -361,7 +361,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :SkillShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Skill ;
         sh:targetSubjectsOf volunteering:skillRole ;
         rdfs:label "Skill shape"@en, "Forme de compétence"@fr, "Forma de habilidad"@es, "Forma de habilidade"@pt ;
@@ -375,7 +375,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :TimeShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:Time ;
         sh:targetSubjectsOf
             volunteering:timeBeginning,
@@ -400,7 +400,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :WeekdayTimePeriodShape
         a sh:NodeShape ;
-        rdfs:isDefinedBy <https://ns.volunteeringdata.io/shapes/> ;
+        rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         sh:targetClass volunteering:WeekdayTimePeriod ;
         rdfs:label "Weekday time period shape"@en, "Forme de créneau hebdomadaire"@fr, "Forma de franja horaria semanal"@es, "Forma de período semanal"@pt ;
         rdfs:comment "The constraints on the description of a period within a day of the week."@en, "Les contraintes sur la description d'un créneau dans un jour de la semaine."@fr, "Las restricciones sobre la descripción de una franja horaria de un día de la semana."@es, "As restrições sobre a descrição de um período em um dia da semana."@pt ;
