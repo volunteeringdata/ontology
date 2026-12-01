@@ -31,6 +31,12 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         sh:shapesGraph <https://shapes.volunteeringdata.io/0.1.0> ;
         prof:hasResource [
             a prof:ResourceDescriptor ;
+            prof:hasRole role:schema, role:validation ;
+            prof:hasArtifact <https://shapes.volunteeringdata.io/0.1.0> ;
+            dc:conformsTo <http://www.w3.org/ns/shacl#> ;
+            dc:format <https://www.iana.org/assignments/media-types/application/trig> ;
+        ], [
+            a prof:ResourceDescriptor ;
             prof:hasRole role:validation ;
             prof:hasArtifact <https://test.volunteeringdata.io/0.1.0> ;
             dc:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
