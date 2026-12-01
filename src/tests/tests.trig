@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Crown copyright
 
 ## Namespaces
+prefix dc:              <http://purl.org/dc/terms/>
 prefix mf:              <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
 prefix sh:              <http://www.w3.org/ns/shacl#>
@@ -16,6 +17,7 @@ prefix volunteering:    <https://ns.volunteeringdata.io/>
     <https://test.volunteeringdata.io/>
         a mf:Manifest ;
         rdfs:label "SHACL test suite for the Volunteering and Social Action Ontology" ;
+        dc:subject <https://ns.volunteeringdata.io/0.1.0> ;
         mf:entries (
             ## Ontologies
             [

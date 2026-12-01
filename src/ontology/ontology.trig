@@ -8,8 +8,10 @@ prefix foaf:            <http://xmlns.com/foaf/0.1/>
 prefix geo:             <http://www.w3.org/2003/01/geo/wgs84_pos#>
 prefix geosparql:       <http://www.opengis.net/ont/geosparql#>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix prof:            <http://www.w3.org/ns/dx/prof/>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix role:            <http://www.w3.org/ns/dx/prof/role/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix skos:            <http://www.w3.org/2004/02/skos/core#>
 prefix spdx:            <http://spdx.org/rdf/terms#>
@@ -27,6 +29,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://ns.volunteeringdata.io/0.1.0> ;
         sh:shapesGraph <https://shapes.volunteeringdata.io/0.1.0> ;
+        prof:hasResource [
+            a prof:ResourceDescriptor ;
+            prof:hasRole role:validation ;
+            prof:hasArtifact <https://test.volunteeringdata.io/0.1.0> ;
+            dc:conformsTo <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> ;
+            dc:format <https://www.iana.org/assignments/media-types/application/trig> ;
+        ] ;
         rdfs:label "Volunteering and Social Action Ontology"@en, "Ontologie du bénévolat et de l'action sociale"@fr, "Ontología del voluntariado y la acción social"@es, "Ontologia do voluntariado e da ação social"@pt ;
         dc:title "Volunteering and Social Action Ontology"@en, "Ontologie du bénévolat et de l'action sociale"@fr, "Ontología del voluntariado y la acción social"@es, "Ontologia do voluntariado e da ação social"@pt ;
         dc:description "Defines a vocabulary to describe volunteering activities, volunteer-involving organisations and volunteering management systems."@en, "Définit un vocabulaire pour décrire les activités bénévoles, les organisations qui font appel à des bénévoles et les systèmes de gestion du bénévolat."@fr, "Define un vocabulario para describir las actividades de voluntariado, las organizaciones que cuentan con voluntarios y los sistemas de gestión del voluntariado."@es, "Define um vocabulário para descrever atividades de voluntariado, organizações que envolvem voluntários e sistemas de gestão de voluntariado."@pt ;
