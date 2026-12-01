@@ -21,7 +21,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         a owl:Ontology ;
         rdfs:isDefinedBy <https://shapes.volunteeringdata.io/> ;
         rdfs:seeAlso <https://standard.volunteeringdata.io/ontology> ;
-        owl:imports <https://ns.volunteeringdata.io/0.1.0> ;
+        owl:imports <https://ns.volunteeringdata.io/0.2.0> ;
         owl:versionInfo "0.1.0" ;
         owl:versionIRI <https://shapes.volunteeringdata.io/0.1.0> ;
         dc:title "Volunteering and Social Action Shapes"@en, "Formes du bénévolat et de l'action sociale"@fr, "Formas del voluntariado y la acción social"@es, "Formas do voluntariado e da ação social"@pt ;

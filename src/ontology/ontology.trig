@@ -20,18 +20,22 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.volunteeringdata.io/0.1.0> {
+<https://ns.volunteeringdata.io/0.2.0> {
     ## Ontology
     <https://ns.volunteeringdata.io/>
         a owl:Ontology ;
         rdfs:isDefinedBy <https://ns.volunteeringdata.io/> ;
         rdfs:seeAlso <https://standard.volunteeringdata.io/ontology> ;
-        owl:versionInfo "0.1.0" ;
-        owl:versionIRI <https://ns.volunteeringdata.io/0.1.0> ;
+        owl:versionInfo "0.2.0" ;
+        owl:versionIRI <https://ns.volunteeringdata.io/0.2.0> ;
+        # All prior versions, can help retrieve in any app
+        owl:priorVersion <https://ns.volunteeringdata.io/0.2.0> ;
         sh:shapesGraph <https://shapes.volunteeringdata.io/0.1.0> ;
+        # Points to the shapes using role:constraints and to the test manifest using role:validation
+        # Can use the resource descriptor with role:validation to populate for example a data validator with related shapes and example data
         prof:hasResource [
             a prof:ResourceDescriptor ;
-            prof:hasRole role:schema, role:validation ;
+            prof:hasRole role:constraints ;
             prof:hasArtifact <https://shapes.volunteeringdata.io/0.1.0> ;
             dc:conformsTo <http://www.w3.org/ns/shacl#> ;
             dc:format <https://www.iana.org/assignments/media-types/text/turtle> ;

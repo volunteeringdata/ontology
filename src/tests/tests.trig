@@ -17,14 +17,14 @@ prefix volunteering:    <https://ns.volunteeringdata.io/>
     <https://test.volunteeringdata.io/>
         a mf:Manifest ;
         rdfs:label "SHACL test suite for the Volunteering and Social Action Ontology" ;
-        dc:subject <https://ns.volunteeringdata.io/0.1.0> ;
+        dc:subject <https://ns.volunteeringdata.io/0.2.0> ;
         mf:entries (
             ## Ontologies
             [
                 a sht:Validate ;
                 rdfs:label "The ontology's own data, such as the weekday time periods and the local authorities, conforms to the shapes" ;
                 mf:action [
-                    sht:dataGraph <https://ns.volunteeringdata.io/0.1.0> ;
+                    sht:dataGraph <https://ns.volunteeringdata.io/0.2.0> ;
                     sht:shapesGraph <https://shapes.volunteeringdata.io/0.1.0> ;
                 ] ;
                 mf:result [

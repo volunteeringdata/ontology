@@ -7,7 +7,7 @@ prefix geosparql:       <http://www.opengis.net/ont/geosparql#>
 
 
 ## Graph
-<https://ns.volunteeringdata.io/0.1.0> {
+<https://ns.volunteeringdata.io/0.2.0> {
     ## Areas
     :Shetland
         :geometry [

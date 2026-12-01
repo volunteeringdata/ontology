@@ -8,7 +8,7 @@ prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
 
 
 ## Graph
-<https://ns.volunteeringdata.io/0.1.0> {
+<https://ns.volunteeringdata.io/0.2.0> {
     ## Classes
     :Session
         a owl:Class ;
